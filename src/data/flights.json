@@ -1,0 +1,1460 @@
+{
+    "AC453": {
+        "departure_time": "2025-05-27T11:55:00",
+        "arrival_time": "2025-05-27T14:43:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYZ"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "WS575": {
+        "departure_time": "2025-05-11T12:20:00",
+        "arrival_time": "2025-05-11T15:11:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYWG"
+        },
+        "aircraft_id": "PK-GLO"
+    },
+    "AC457": {
+        "departure_time": "2025-05-21T13:55:00",
+        "arrival_time": "2025-05-21T14:52:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYZ"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "WS621": {
+        "departure_time": "2025-05-09T15:35:00",
+        "arrival_time": "2025-05-09T16:33:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYC"
+        },
+        "aircraft_id": "N821JB"
+    },
+    "AC461": {
+        "departure_time": "2025-05-09T15:55:00",
+        "arrival_time": "2025-05-09T16:22:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYZ"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "AC465": {
+        "departure_time": "2025-05-02T17:55:00",
+        "arrival_time": "2025-05-02T20:00:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYZ"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "AC469": {
+        "departure_time": "2025-05-25T19:55:00",
+        "arrival_time": "2025-05-25T21:01:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYZ"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "AC357": {
+        "departure_time": "2025-05-14T20:15:00",
+        "arrival_time": "2025-05-15T00:11:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYC"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "AC471": {
+        "departure_time": "2025-05-11T21:55:00",
+        "arrival_time": "2025-05-12T00:43:00",
+        "route": {
+            "source_airport": "CYOW",
+            "destination_airport": "CYYZ"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "AC1572": {
+        "departure_time": "2025-05-24T12:00:00",
+        "arrival_time": "2025-05-24T14:53:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYYT"
+        },
+        "aircraft_id": "C-GITE"
+    },
+    "WS711": {
+        "departure_time": "2025-05-10T12:00:00",
+        "arrival_time": "2025-05-10T14:21:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYVR"
+        },
+        "aircraft_id": "N821JB"
+    },
+    "AC452": {
+        "departure_time": "2025-05-25T12:05:00",
+        "arrival_time": "2025-05-25T15:32:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYOW"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "AC1672": {
+        "departure_time": "2025-05-12T12:15:00",
+        "arrival_time": "2025-05-12T14:22:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "KMCO"
+        },
+        "aircraft_id": "C-GITP"
+    },
+    "AC1923": {
+        "departure_time": "2025-05-17T12:15:00",
+        "arrival_time": "2025-05-17T16:00:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYQR"
+        },
+        "aircraft_id": "C-GITP"
+    },
+    "TS954": {
+        "departure_time": "2025-05-10T12:20:00",
+        "arrival_time": "2025-05-10T13:17:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "MUHG"
+        },
+        "aircraft_id": "N515VL"
+    },
+    "AC1538": {
+        "departure_time": "2025-05-30T13:00:00",
+        "arrival_time": "2025-05-30T13:07:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYHZ"
+        },
+        "aircraft_id": "C-GITQ"
+    },
+    "AC113": {
+        "departure_time": "2025-05-17T13:00:00",
+        "arrival_time": "2025-05-17T13:07:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYVR"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "DL2710": {
+        "departure_time": "2025-05-12T13:25:00",
+        "arrival_time": "2025-05-12T14:56:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "KATL"
+        },
+        "aircraft_id": "PK-SJP"
+    },
+    "AA1993": {
+        "departure_time": "2025-05-17T13:29:00",
+        "arrival_time": "2025-05-17T16:20:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "KDFW"
+        },
+        "aircraft_id": "B-6976"
+    },
+    "WS661": {
+        "departure_time": "2025-05-23T13:30:00",
+        "arrival_time": "2025-05-23T14:20:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYYC"
+        },
+        "aircraft_id": "PK-GLO"
+    },
+    "WS1232": {
+        "departure_time": "2025-05-12T13:30:00",
+        "arrival_time": "2025-05-12T14:47:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "KFLL"
+        },
+        "aircraft_id": "N821JB"
+    },
+    "AC115": {
+        "departure_time": "2025-05-25T14:00:00",
+        "arrival_time": "2025-05-25T14:57:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYVR"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "AC265": {
+        "departure_time": "2025-05-07T14:00:00",
+        "arrival_time": "2025-05-07T14:12:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYWG"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "AC414": {
+        "departure_time": "2025-05-13T14:00:00",
+        "arrival_time": "2025-05-13T17:46:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYUL"
+        },
+        "aircraft_id": "C-GBIP"
+    },
+    "AC456": {
+        "departure_time": "2025-05-09T14:00:00",
+        "arrival_time": "2025-05-09T17:37:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYOW"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "WS715": {
+        "departure_time": "2025-05-19T14:00:00",
+        "arrival_time": "2025-05-19T15:10:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYVR"
+        },
+        "aircraft_id": "PK-GLO"
+    },
+    "AC507": {
+        "departure_time": "2025-05-14T14:10:00",
+        "arrival_time": "2025-05-14T17:01:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "KORD"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "AC1594": {
+        "departure_time": "2025-05-25T14:15:00",
+        "arrival_time": "2025-05-25T17:28:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYHZ"
+        },
+        "aircraft_id": "C-GITP"
+    },
+    "AC1954": {
+        "departure_time": "2025-05-18T14:15:00",
+        "arrival_time": "2025-05-18T14:30:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYQB"
+        },
+        "aircraft_id": "C-GITQ"
+    },
+    "AC706": {
+        "departure_time": "2025-05-28T14:20:00",
+        "arrival_time": "2025-05-28T14:39:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "KLGA"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "AC171": {
+        "departure_time": "2025-05-23T14:25:00",
+        "arrival_time": "2025-05-23T17:41:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYEG"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "AC145": {
+        "departure_time": "2025-05-24T14:40:00",
+        "arrival_time": "2025-05-24T16:24:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYYC"
+        },
+        "aircraft_id": "B-9908"
+    },
+    "AC626": {
+        "departure_time": "2025-05-19T14:50:00",
+        "arrival_time": "2025-05-19T16:16:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "CYFC"
+        },
+        "aircraft_id": "C-FFWM"
+    },
+    "EY22": {
+        "departure_time": "2025-05-06T15:40:00",
+        "arrival_time": "2025-05-06T19:07:00",
+        "route": {
+            "source_airport": "CYYZ",
+            "destination_airport": "OMAA"
+        },
+        "aircraft_id": "B-6970"
+    },
+    "DL767": {
+        "departure_time": "2025-05-17T11:55:00",
+        "arrival_time": "2025-05-17T13:51:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KLAX"
+        },
+        "aircraft_id": "9V-TRU"
+    },
+    "B61328": {
+        "departure_time": "2025-05-01T11:59:00",
+        "arrival_time": "2025-05-01T15:55:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "MGGT"
+        },
+        "aircraft_id": "5A-BAA"
+    },
+    "DL2090": {
+        "departure_time": "2025-05-01T11:59:00",
+        "arrival_time": "2025-05-01T14:07:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KMCO"
+        },
+        "aircraft_id": "B-9920"
+    },
+    "DL807": {
+        "departure_time": "2025-05-21T12:12:00",
+        "arrival_time": "2025-05-21T14:57:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KLAS"
+        },
+        "aircraft_id": "PK-GLM"
+    },
+    "B6503": {
+        "departure_time": "2025-05-21T12:20:00",
+        "arrival_time": "2025-05-21T15:33:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "TJSJ"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "B69": {
+        "departure_time": "2025-05-27T12:29:00",
+        "arrival_time": "2025-05-27T16:17:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "MDSD"
+        },
+        "aircraft_id": "9V-TRT"
+    },
+    "DL1961": {
+        "departure_time": "2025-05-05T12:45:00",
+        "arrival_time": "2025-05-05T13:56:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "TJSJ"
+        },
+        "aircraft_id": "PK-GLM"
+    },
+    "AA3186": {
+        "departure_time": "2025-05-02T12:47:00",
+        "arrival_time": "2025-05-02T13:09:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KDFW"
+        },
+        "aircraft_id": "B-6976"
+    },
+    "OZ221": {
+        "departure_time": "2025-05-08T12:55:00",
+        "arrival_time": "2025-05-08T16:34:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "RKSI"
+        },
+        "aircraft_id": "PK-GLN"
+    },
+    "DL357": {
+        "departure_time": "2025-05-28T12:57:00",
+        "arrival_time": "2025-05-28T15:11:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KDTW"
+        },
+        "aircraft_id": "JY-AYW"
+    },
+    "B6501": {
+        "departure_time": "2025-05-22T12:59:00",
+        "arrival_time": "2025-05-22T14:47:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KFLL"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "DL2342": {
+        "departure_time": "2025-05-28T13:30:00",
+        "arrival_time": "2025-05-28T14:30:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KATL"
+        },
+        "aircraft_id": "9V-TRU"
+    },
+    "JL5": {
+        "departure_time": "2025-05-04T13:40:00",
+        "arrival_time": "2025-05-04T16:47:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "RJTT"
+        },
+        "aircraft_id": "5A-LAP"
+    },
+    "B61118": {
+        "departure_time": "2025-05-07T13:45:00",
+        "arrival_time": "2025-05-07T15:49:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KBOS"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "B6883": {
+        "departure_time": "2025-05-09T13:47:00",
+        "arrival_time": "2025-05-09T15:45:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KMCO"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "DL747": {
+        "departure_time": "2025-05-15T13:55:00",
+        "arrival_time": "2025-05-15T13:59:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KLAX"
+        },
+        "aircraft_id": "PK-PWN"
+    },
+    "DL1855": {
+        "departure_time": "2025-05-15T13:59:00",
+        "arrival_time": "2025-05-15T17:56:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "MDST"
+        },
+        "aircraft_id": "PK-GLM"
+    },
+    "DL1643": {
+        "departure_time": "2025-05-27T14:15:00",
+        "arrival_time": "2025-05-27T16:42:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KAUS"
+        },
+        "aircraft_id": "B-6967"
+    },
+    "AA654": {
+        "departure_time": "2025-05-04T14:30:00",
+        "arrival_time": "2025-05-04T16:05:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KDFW"
+        },
+        "aircraft_id": "B-6976"
+    },
+    "DL1908": {
+        "departure_time": "2025-05-16T14:30:00",
+        "arrival_time": "2025-05-16T16:17:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "MDSD"
+        },
+        "aircraft_id": "PK-GLM"
+    },
+    "B61313": {
+        "departure_time": "2025-05-16T14:41:00",
+        "arrival_time": "2025-05-16T17:37:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KMSY"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "B61501": {
+        "departure_time": "2025-05-09T14:50:00",
+        "arrival_time": "2025-05-09T15:11:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KFLL"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "DL1419": {
+        "departure_time": "2025-05-01T14:54:00",
+        "arrival_time": "2025-05-01T17:24:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KFLL"
+        },
+        "aircraft_id": "B-9920"
+    },
+    "B61023": {
+        "departure_time": "2025-05-24T14:59:00",
+        "arrival_time": "2025-05-24T18:53:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KLAX"
+        },
+        "aircraft_id": "9V-TRT"
+    },
+    "B6803": {
+        "departure_time": "2025-05-03T15:00:00",
+        "arrival_time": "2025-05-03T18:35:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "TJSJ"
+        },
+        "aircraft_id": "9V-TRT"
+    },
+    "DL679": {
+        "departure_time": "2025-05-17T15:15:00",
+        "arrival_time": "2025-05-17T16:55:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KSFO"
+        },
+        "aircraft_id": "9V-TRU"
+    },
+    "B6577": {
+        "departure_time": "2025-05-21T15:23:00",
+        "arrival_time": "2025-05-21T15:54:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KJAX"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "AV211": {
+        "departure_time": "2025-05-07T15:24:00",
+        "arrival_time": "2025-05-07T16:35:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "SKBO"
+        },
+        "aircraft_id": "N281NV"
+    },
+    "DL1438": {
+        "departure_time": "2025-05-27T15:24:00",
+        "arrival_time": "2025-05-27T17:54:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KMIA"
+        },
+        "aircraft_id": "B-6967"
+    },
+    "AA3179": {
+        "departure_time": "2025-05-22T15:25:00",
+        "arrival_time": "2025-05-22T18:00:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KCLT"
+        },
+        "aircraft_id": "N827AW"
+    },
+    "AA341": {
+        "departure_time": "2025-05-24T15:29:00",
+        "arrival_time": "2025-05-24T18:02:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KLAX"
+        },
+        "aircraft_id": "N616NK"
+    },
+    "DL1685": {
+        "departure_time": "2025-05-21T15:29:00",
+        "arrival_time": "2025-05-21T17:28:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KMCO"
+        },
+        "aircraft_id": "B-9920"
+    },
+    "DL887": {
+        "departure_time": "2025-05-28T15:34:00",
+        "arrival_time": "2025-05-28T17:26:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KSLC"
+        },
+        "aircraft_id": "PK-GLM"
+    },
+    "B6483": {
+        "departure_time": "2025-05-26T15:36:00",
+        "arrival_time": "2025-05-26T19:28:00",
+        "route": {
+            "source_airport": "KJFK",
+            "destination_airport": "KMCO"
+        },
+        "aircraft_id": "N520JB"
+    },
+    "FR799": {
+        "departure_time": "2025-05-25T18:05:00",
+        "arrival_time": "2025-05-25T20:12:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGSS"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR3625": {
+        "departure_time": "2025-05-04T18:05:00",
+        "arrival_time": "2025-05-04T19:14:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LICA"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "W46723": {
+        "departure_time": "2025-05-29T18:05:00",
+        "arrival_time": "2025-05-29T21:45:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LGAV"
+        },
+        "aircraft_id": "9V-JSQ"
+    },
+    "AT939": {
+        "departure_time": "2025-05-04T18:25:00",
+        "arrival_time": "2025-05-04T21:24:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "GMMN"
+        },
+        "aircraft_id": "CC-BFF"
+    },
+    "TO3839": {
+        "departure_time": "2025-05-27T18:35:00",
+        "arrival_time": "2025-05-27T18:48:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LFPO"
+        },
+        "aircraft_id": "N538AV"
+    },
+    "UX1084": {
+        "departure_time": "2025-05-29T18:35:00",
+        "arrival_time": "2025-05-29T21:40:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LEMD"
+        },
+        "aircraft_id": "D-AIZN"
+    },
+    "A3671": {
+        "departure_time": "2025-05-24T18:45:00",
+        "arrival_time": "2025-05-24T21:01:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LGAV"
+        },
+        "aircraft_id": "SX-DGV"
+    },
+    "AF1227": {
+        "departure_time": "2025-05-23T18:45:00",
+        "arrival_time": "2025-05-23T19:40:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LFPG"
+        },
+        "aircraft_id": "F-GHQJ"
+    },
+    "LH329": {
+        "departure_time": "2025-05-24T18:45:00",
+        "arrival_time": "2025-05-24T21:35:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EDDF"
+        },
+        "aircraft_id": "D-AIRH"
+    },
+    "TP863": {
+        "departure_time": "2025-05-17T19:05:00",
+        "arrival_time": "2025-05-17T22:41:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LPPT"
+        },
+        "aircraft_id": "CS-TQD"
+    },
+    "AZ1480": {
+        "departure_time": "2025-05-11T19:10:00",
+        "arrival_time": "2025-05-11T19:26:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LIRF"
+        },
+        "aircraft_id": "9M-AQP"
+    },
+    "U27586": {
+        "departure_time": "2025-05-26T19:20:00",
+        "arrival_time": "2025-05-26T21:02:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LSGG"
+        },
+        "aircraft_id": "RP-C8620"
+    },
+    "BA469": {
+        "departure_time": "2025-05-31T19:30:00",
+        "arrival_time": "2025-05-31T22:48:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGLL"
+        },
+        "aircraft_id": "G-MIDY"
+    },
+    "LH331": {
+        "departure_time": "2025-05-22T19:30:00",
+        "arrival_time": "2025-05-22T22:38:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EDDF"
+        },
+        "aircraft_id": "D-AIPY"
+    },
+    "TK1870": {
+        "departure_time": "2025-05-11T19:55:00",
+        "arrival_time": "2025-05-11T21:30:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LTFM"
+        },
+        "aircraft_id": "B-6941"
+    },
+    "U24552": {
+        "departure_time": "2025-05-25T20:40:00",
+        "arrival_time": "2025-05-25T20:45:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LFPG"
+        },
+        "aircraft_id": "9H-MLL"
+    },
+    "U24872": {
+        "departure_time": "2025-05-06T20:40:00",
+        "arrival_time": "2025-05-06T22:06:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LFPO"
+        },
+        "aircraft_id": "9H-MLL"
+    },
+    "FR793": {
+        "departure_time": "2025-05-28T20:45:00",
+        "arrival_time": "2025-05-29T00:20:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGSS"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR378": {
+        "departure_time": "2025-05-17T21:05:00",
+        "arrival_time": "2025-05-17T22:43:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LICC"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR531": {
+        "departure_time": "2025-05-11T21:10:00",
+        "arrival_time": "2025-05-12T00:15:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LICJ"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "BA597": {
+        "departure_time": "2025-05-25T21:25:00",
+        "arrival_time": "2025-05-26T01:15:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGLL"
+        },
+        "aircraft_id": "G-EUOD"
+    },
+    "U28298": {
+        "departure_time": "2025-05-04T21:50:00",
+        "arrival_time": "2025-05-05T00:46:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGKK"
+        },
+        "aircraft_id": "9H-MLL"
+    },
+    "U23272": {
+        "departure_time": "2025-05-24T22:20:00",
+        "arrival_time": "2025-05-25T01:16:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGPH"
+        },
+        "aircraft_id": "9H-MLL"
+    },
+    "FR866": {
+        "departure_time": "2025-05-05T23:15:00",
+        "arrival_time": "2025-05-06T00:28:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LEBL"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "W46709": {
+        "departure_time": "2025-05-31T05:50:00",
+        "arrival_time": "2025-05-31T06:03:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LHBP"
+        },
+        "aircraft_id": "9V-JSQ"
+    },
+    "LH333": {
+        "departure_time": "2025-05-09T06:00:00",
+        "arrival_time": "2025-05-09T08:40:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EDDF"
+        },
+        "aircraft_id": "D-AIRH"
+    },
+    "W46729": {
+        "departure_time": "2025-05-22T06:00:00",
+        "arrival_time": "2025-05-22T08:40:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LEMD"
+        },
+        "aircraft_id": "9V-JSQ"
+    },
+    "BA591": {
+        "departure_time": "2025-05-23T08:05:00",
+        "arrival_time": "2025-05-23T09:23:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGLL"
+        },
+        "aircraft_id": "N203NV"
+    },
+    "BA599": {
+        "departure_time": "2025-05-26T08:45:00",
+        "arrival_time": "2025-05-26T10:32:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EGLL"
+        },
+        "aircraft_id": "N617NK"
+    },
+    "EW9811": {
+        "departure_time": "2025-05-27T09:25:00",
+        "arrival_time": "2025-05-27T11:46:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EDDL"
+        },
+        "aircraft_id": "LY-VEV"
+    },
+    "UX1082": {
+        "departure_time": "2025-05-09T10:45:00",
+        "arrival_time": "2025-05-09T13:13:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "LEMD"
+        },
+        "aircraft_id": "D-AIZN"
+    },
+    "UA169": {
+        "departure_time": "2025-05-06T11:05:00",
+        "arrival_time": "2025-05-06T11:06:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "KEWR"
+        },
+        "aircraft_id": "9M-AQQ"
+    },
+    "DL139": {
+        "departure_time": "2025-05-18T11:20:00",
+        "arrival_time": "2025-05-18T14:28:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "KATL"
+        },
+        "aircraft_id": "PK-PWN"
+    },
+    "MU786": {
+        "departure_time": "2025-05-24T11:30:00",
+        "arrival_time": "2025-05-24T11:59:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "ZSPD"
+        },
+        "aircraft_id": "EI-KBA"
+    },
+    "TU473": {
+        "departure_time": "2025-05-18T11:45:00",
+        "arrival_time": "2025-05-18T13:37:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "DTTA"
+        },
+        "aircraft_id": "A7-AHY"
+    },
+    "U27812": {
+        "departure_time": "2025-05-25T13:20:00",
+        "arrival_time": "2025-05-25T15:06:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "EHAM"
+        },
+        "aircraft_id": "RP-C8620"
+    },
+    "LG6542": {
+        "departure_time": "2025-05-05T13:25:00",
+        "arrival_time": "2025-05-05T16:29:00",
+        "route": {
+            "source_airport": "LIPZ",
+            "destination_airport": "ELLX"
+        },
+        "aircraft_id": "N202NV"
+    },
+    "RK131": {
+        "departure_time": "2025-05-16T17:00:00",
+        "arrival_time": "2025-05-16T20:32:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EGAA"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR210": {
+        "departure_time": "2025-05-22T17:05:00",
+        "arrival_time": "2025-05-22T19:03:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EIDW"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1750": {
+        "departure_time": "2025-05-03T17:05:00",
+        "arrival_time": "2025-05-03T20:58:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EPPO"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR2516": {
+        "departure_time": "2025-05-14T17:15:00",
+        "arrival_time": "2025-05-14T20:39:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LHBP"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR4789": {
+        "departure_time": "2025-05-12T17:15:00",
+        "arrival_time": "2025-05-12T17:15:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIRI"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR792": {
+        "departure_time": "2025-05-17T17:15:00",
+        "arrival_time": "2025-05-17T19:01:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIPZ"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR982": {
+        "departure_time": "2025-05-12T17:25:00",
+        "arrival_time": "2025-05-12T20:38:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIBP"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR3842": {
+        "departure_time": "2025-05-03T17:35:00",
+        "arrival_time": "2025-05-03T20:00:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LERS"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR27": {
+        "departure_time": "2025-05-24T17:45:00",
+        "arrival_time": "2025-05-24T21:22:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEPA"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR347": {
+        "departure_time": "2025-05-01T17:45:00",
+        "arrival_time": "2025-05-01T20:50:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEMD"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR9798": {
+        "departure_time": "2025-05-01T17:45:00",
+        "arrival_time": "2025-05-01T18:48:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEGE"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1474": {
+        "departure_time": "2025-05-29T17:50:00",
+        "arrival_time": "2025-05-29T19:56:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIRN"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR584": {
+        "departure_time": "2025-05-17T17:55:00",
+        "arrival_time": "2025-05-17T21:28:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIRP"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR543": {
+        "departure_time": "2025-05-06T18:00:00",
+        "arrival_time": "2025-05-06T18:51:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EYVI"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "RK9228": {
+        "departure_time": "2025-05-21T18:00:00",
+        "arrival_time": "2025-05-21T19:14:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EGHQ"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1518": {
+        "departure_time": "2025-05-01T18:10:00",
+        "arrival_time": "2025-05-01T19:32:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EDDH"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR8776": {
+        "departure_time": "2025-05-24T18:10:00",
+        "arrival_time": "2025-05-24T22:01:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LFBL"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "U2412": {
+        "departure_time": "2025-05-06T18:15:00",
+        "arrival_time": "2025-05-06T19:06:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EGPF"
+        },
+        "aircraft_id": "9H-MLL"
+    },
+    "FR1463": {
+        "departure_time": "2025-05-06T18:25:00",
+        "arrival_time": "2025-05-06T18:50:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "ESSA"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR8168": {
+        "departure_time": "2025-05-30T18:25:00",
+        "arrival_time": "2025-05-30T21:17:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEMG"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR2225": {
+        "departure_time": "2025-05-08T18:30:00",
+        "arrival_time": "2025-05-08T20:31:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EETN"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "RK8322": {
+        "departure_time": "2025-05-18T18:30:00",
+        "arrival_time": "2025-05-18T20:18:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LATI"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1736": {
+        "departure_time": "2025-05-29T18:35:00",
+        "arrival_time": "2025-05-29T21:46:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEVC"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1013": {
+        "departure_time": "2025-05-27T18:35:00",
+        "arrival_time": "2025-05-27T22:10:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LKPR"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR5681": {
+        "departure_time": "2025-05-03T18:45:00",
+        "arrival_time": "2025-05-03T21:21:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EHEH"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR145": {
+        "departure_time": "2025-05-25T18:55:00",
+        "arrival_time": "2025-05-25T20:51:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EDDB"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1137": {
+        "departure_time": "2025-05-03T19:05:00",
+        "arrival_time": "2025-05-03T19:48:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EVRA"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR682": {
+        "departure_time": "2025-05-24T19:10:00",
+        "arrival_time": "2025-05-24T20:28:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "ESOW"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR6199": {
+        "departure_time": "2025-05-22T19:20:00",
+        "arrival_time": "2025-05-22T20:59:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EDFH"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR8405": {
+        "departure_time": "2025-05-04T19:20:00",
+        "arrival_time": "2025-05-04T21:53:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EPWR"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR295": {
+        "departure_time": "2025-05-16T19:25:00",
+        "arrival_time": "2025-05-16T21:31:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LFBO"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR2860": {
+        "departure_time": "2025-05-15T19:30:00",
+        "arrival_time": "2025-05-15T22:42:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "ELLX"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR798": {
+        "departure_time": "2025-05-31T19:50:00",
+        "arrival_time": "2025-05-31T23:17:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIPZ"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "RK596": {
+        "departure_time": "2025-05-27T19:50:00",
+        "arrival_time": "2025-05-27T23:05:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EGPH"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "U27846": {
+        "departure_time": "2025-05-30T19:50:00",
+        "arrival_time": "2025-05-30T22:37:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EHAM"
+        },
+        "aircraft_id": "PK-GLL"
+    },
+    "FR256": {
+        "departure_time": "2025-05-13T19:55:00",
+        "arrival_time": "2025-05-13T23:02:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EIDW"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR7382": {
+        "departure_time": "2025-05-05T19:55:00",
+        "arrival_time": "2025-05-05T21:07:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EKCH"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1007": {
+        "departure_time": "2025-05-19T20:05:00",
+        "arrival_time": "2025-05-19T20:39:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LROP"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR7593": {
+        "departure_time": "2025-05-16T20:05:00",
+        "arrival_time": "2025-05-16T20:05:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "ESOE"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "U242": {
+        "departure_time": "2025-05-31T20:05:00",
+        "arrival_time": "2025-05-31T23:30:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EGAA"
+        },
+        "aircraft_id": "9H-MLL"
+    },
+    "HV6992": {
+        "departure_time": "2025-05-05T20:10:00",
+        "arrival_time": "2025-05-05T21:28:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EHRD"
+        },
+        "aircraft_id": "ES-SAG"
+    },
+    "FR2462": {
+        "departure_time": "2025-05-27T20:20:00",
+        "arrival_time": "2025-05-27T21:00:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EPBY"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR8286": {
+        "departure_time": "2025-05-23T20:20:00",
+        "arrival_time": "2025-05-23T21:51:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEAL"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR8719": {
+        "departure_time": "2025-05-13T20:20:00",
+        "arrival_time": "2025-05-13T23:24:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIMC"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR1275": {
+        "departure_time": "2025-05-31T20:30:00",
+        "arrival_time": "2025-05-31T23:05:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LPPR"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR8092": {
+        "departure_time": "2025-05-15T20:30:00",
+        "arrival_time": "2025-05-15T22:18:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EDSB"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR2746": {
+        "departure_time": "2025-05-23T20:35:00",
+        "arrival_time": "2025-05-23T21:54:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EYKA"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR8378": {
+        "departure_time": "2025-05-28T20:40:00",
+        "arrival_time": "2025-05-28T20:52:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEST"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR2734": {
+        "departure_time": "2025-05-08T20:55:00",
+        "arrival_time": "2025-05-08T22:18:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LIME"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR966": {
+        "departure_time": "2025-05-21T21:15:00",
+        "arrival_time": "2025-05-22T00:43:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "ESGG"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR109": {
+        "departure_time": "2025-05-06T21:30:00",
+        "arrival_time": "2025-05-06T22:29:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EINN"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "U2314": {
+        "departure_time": "2025-05-09T21:40:00",
+        "arrival_time": "2025-05-09T23:09:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EGPH"
+        },
+        "aircraft_id": "9H-MLL"
+    },
+    "FR2336": {
+        "departure_time": "2025-05-09T21:55:00",
+        "arrival_time": "2025-05-10T01:09:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EPPO"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR593": {
+        "departure_time": "2025-05-14T22:10:00",
+        "arrival_time": "2025-05-15T00:07:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EPGD"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "U244": {
+        "departure_time": "2025-05-08T22:10:00",
+        "arrival_time": "2025-05-08T23:10:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EGAA"
+        },
+        "aircraft_id": "RP-C8620"
+    },
+    "FR9014": {
+        "departure_time": "2025-05-07T22:20:00",
+        "arrival_time": "2025-05-07T23:29:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "LEBL"
+        },
+        "aircraft_id": "A6-AUB"
+    },
+    "FR31": {
+        "departure_time": "2025-05-29T22:50:00",
+        "arrival_time": "2025-05-30T00:20:00",
+        "route": {
+            "source_airport": "EGSS",
+            "destination_airport": "EIDW"
+        },
+        "aircraft_id": "A6-AUB"
+    }
+}

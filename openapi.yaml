@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: API Documentation
+  version: 2.10.513
+servers:
+  - url: 'http://localhost:3000/api'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    order:
+      name: order
+      in: query
+      schema:
+        type: string
+        enum: [asc, desc]
+        default: asc
+      description: Sort order (asc or desc)
+    sort:
+      name: sort
+      in: query
+      schema:
+        type: string
+      description: Column to sort
+    limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        default: 20
+    skip:
+      name: skip
+      in: query
+      schema:
+        type: integer
+        default: 0
+
+  responses:
+    Forbidden:
+      description: Forbidden (insufficient permissions)

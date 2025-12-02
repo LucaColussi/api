@@ -1,0 +1,257 @@
+{
+    "C-FFWM": {
+        "model": "A320",
+        "airline": "ACA",
+        "capacity": 145
+    },
+    "D-AIPY": {
+        "model": "A320",
+        "airline": "DLH",
+        "capacity": 146
+    },
+    "LY-VEV": {
+        "model": "A320",
+        "airline": "NVD",
+        "capacity": 155
+    },
+    "F-GHQJ": {
+        "model": "A320",
+        "airline": "AFR",
+        "capacity": 146
+    },
+    "D-AIRH": {
+        "model": "A321",
+        "airline": "DLH",
+        "capacity": 125
+    },
+    "C-GBIP": {
+        "model": "A319",
+        "airline": "ACA",
+        "capacity": 128
+    },
+    "C-GITP": {
+        "model": "A319",
+        "airline": "ROU",
+        "capacity": 134
+    },
+    "CS-TQD": {
+        "model": "A320",
+        "airline": "TAP",
+        "capacity": 155
+    },
+    "N827AW": {
+        "model": "A319",
+        "airline": "AAL",
+        "capacity": 130
+    },
+    "G-MIDY": {
+        "model": "A320",
+        "airline": "BAW",
+        "capacity": 148
+    },
+    "JY-AYW": {
+        "model": "A319",
+        "airline": "DAL",
+        "capacity": 131
+    },
+    "G-EUOD": {
+        "model": "A319",
+        "airline": "BAW",
+        "capacity": 125
+    },
+    "N520JB": {
+        "model": "A320",
+        "airline": "JBU",
+        "capacity": 151
+    },
+    "B-9908": {
+        "model": "A321",
+        "airline": "ACA",
+        "capacity": 134
+    },
+    "N616NK": {
+        "model": "A321",
+        "airline": "AAL",
+        "capacity": 130
+    },
+    "SX-DGV": {
+        "model": "A320",
+        "airline": "AEE",
+        "capacity": 151
+    },
+    "RP-C8620": {
+        "model": "A319",
+        "airline": "EZY",
+        "capacity": 133
+    },
+    "C-GITQ": {
+        "model": "A320",
+        "airline": "ROU",
+        "capacity": 150
+    },
+    "9H-MLL": {
+        "model": "A320",
+        "airline": "EZY",
+        "capacity": 150
+    },
+    "C-GITE": {
+        "model": "A321",
+        "airline": "ROU",
+        "capacity": 131
+    },
+    "9V-TRT": {
+        "model": "A321",
+        "airline": "JBU",
+        "capacity": 127
+    },
+    "B-9920": {
+        "model": "A321",
+        "airline": "DAL",
+        "capacity": 125
+    },
+    "PK-GLL": {
+        "model": "A20N",
+        "airline": "EZY",
+        "capacity": 88
+    },
+    "N281NV": {
+        "model": "A20N",
+        "airline": "AVA",
+        "capacity": 153
+    },
+    "N203NV": {
+        "model": "A20N",
+        "airline": "BAW",
+        "capacity": 77
+    },
+    "B-6941": {
+        "model": "A21N",
+        "airline": "THY",
+        "capacity": 125
+    },
+    "N617NK": {
+        "model": "A21N",
+        "airline": "BAW",
+        "capacity": 111
+    },
+    "9V-JSQ": {
+        "model": "A21N",
+        "airline": "WZZ",
+        "capacity": 116
+    },
+    "N515VL": {
+        "model": "A21N",
+        "airline": "TSC",
+        "capacity": 96
+    },
+    "5A-BAA": {
+        "model": "A21N",
+        "airline": "JBU",
+        "capacity": 176
+    },
+    "PK-GLM": {
+        "model": "A21N",
+        "airline": "DAL",
+        "capacity": 144
+    },
+    "A7-AHY": {
+        "model": "A20N",
+        "airline": "TAR",
+        "capacity": 130
+    },
+    "9M-AQP": {
+        "model": "A20N",
+        "airline": "ITY",
+        "capacity": 87
+    },
+    "N538AV": {
+        "model": "A20N",
+        "airline": "TRA",
+        "capacity": 105
+    },
+    "PK-GLN": {
+        "model": "A359",
+        "airline": "AAR",
+        "capacity": 132
+    },
+    "EI-KBA": {
+        "model": "A359",
+        "airline": "CES",
+        "capacity": 124
+    },
+    "B-6970": {
+        "model": "A35K",
+        "airline": "ETD",
+        "capacity": 136
+    },
+    "5A-LAP": {
+        "model": "A35K",
+        "airline": "JAL",
+        "capacity": 93
+    },
+    "ES-SAG": {
+        "model": "B738",
+        "airline": "TRA",
+        "capacity": 166
+    },
+    "CC-BFF": {
+        "model": "B738",
+        "airline": "RAM",
+        "capacity": 166
+    },
+    "B-6976": {
+        "model": "B738",
+        "airline": "AAL",
+        "capacity": 158
+    },
+    "PK-SJP": {
+        "model": "B738",
+        "airline": "DAL",
+        "capacity": 158
+    },
+    "PK-GLO": {
+        "model": "B737",
+        "airline": "WJA",
+        "capacity": 99
+    },
+    "B-6967": {
+        "model": "B739",
+        "airline": "DAL",
+        "capacity": 146
+    },
+    "N821JB": {
+        "model": "B738",
+        "airline": "WJA",
+        "capacity": 167
+    },
+    "A6-AUB": {
+        "model": "B738",
+        "airline": "RYR",
+        "capacity": 165
+    },
+    "D-AIZN": {
+        "model": "B738",
+        "airline": "AEA",
+        "capacity": 157
+    },
+    "9V-TRU": {
+        "model": "B763",
+        "airline": "DAL",
+        "capacity": 108
+    },
+    "9M-AQQ": {
+        "model": "B764",
+        "airline": "UAL",
+        "capacity": 151
+    },
+    "PK-PWN": {
+        "model": "B764",
+        "airline": "DAL",
+        "capacity": 73
+    },
+    "N202NV": {
+        "model": "DH8D",
+        "airline": "LGL",
+        "capacity": 113
+    }
+}
