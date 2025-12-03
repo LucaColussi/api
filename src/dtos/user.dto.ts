@@ -1,11 +1,12 @@
 export enum UserRole {
     admin = 'admin',
-    airline = 'airline',
-    passenger = 'passenger',
+    partner = 'partner',
+    user = 'user',
 }
 
 export interface UserData {
     id: number,
+    username: string,
     email: string,
     role: UserRole
 }

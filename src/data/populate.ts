@@ -1,4 +1,4 @@
-import fs from 'fs';
+mport fs from 'fs';
 import {connectDB, disconnectDB} from '../config/db';
 import PassengerController from "../controllers/passenger.controller";
 import AirlineController from "../controllers/airline.controller";

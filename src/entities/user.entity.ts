@@ -10,6 +10,7 @@ import {
 } from 'typeorm';
 import bcrypt from "bcrypt";
 
+// TODO: check if name user gives any problems with postgres
 @Entity()
 export default class User {
     @PrimaryGeneratedColumn()
