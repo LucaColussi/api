@@ -1,12 +1,4 @@
-import {
-    BeforeInsert,
-    BeforeUpdate,
-    Column,
-    CreateDateColumn,
-    DeleteDateColumn,
-    Index,
-    PrimaryGeneratedColumn
-} from 'typeorm';
+import {Column, CreateDateColumn, DeleteDateColumn, Entity} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
 
 export enum PostCategoryType {
@@ -17,6 +9,7 @@ export enum PostCategoryType {
     OTHER = 'other',
 }
 
+@Entity()
 export default class Post extends LocalizedContent {
     @Column({
         type: 'enum',

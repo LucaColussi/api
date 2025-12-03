@@ -4,11 +4,13 @@ import {
     Column,
     CreateDateColumn,
     DeleteDateColumn,
+    Entity,
     Index,
     PrimaryGeneratedColumn
 } from 'typeorm';
 import bcrypt from "bcrypt";
 
+@Entity()
 export default class User {
     @PrimaryGeneratedColumn()
     id: number;

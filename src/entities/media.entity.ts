@@ -1,12 +1,4 @@
-import {
-    BeforeInsert,
-    BeforeUpdate,
-    Column,
-    CreateDateColumn,
-    DeleteDateColumn,
-    Index,
-    PrimaryGeneratedColumn
-} from 'typeorm';
+import {Column, Entity, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
 
 @Entity()

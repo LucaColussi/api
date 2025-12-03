@@ -1,13 +1,6 @@
-import {
-    BeforeInsert,
-    BeforeUpdate,
-    Column,
-    CreateDateColumn,
-    DeleteDateColumn,
-    Index,
-    PrimaryGeneratedColumn
-} from 'typeorm';
+import {Column, JoinColumn, OneToMany} from 'typeorm';
 import Content from "./content.entity";
+import Media from "./media.entity";
 
 export default abstract class LocalizedContent extends Content {
     @Column({type: 'real'})

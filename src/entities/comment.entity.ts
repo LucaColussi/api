@@ -1,12 +1,4 @@
-import {
-    BeforeInsert,
-    BeforeUpdate,
-    Column,
-    CreateDateColumn,
-    DeleteDateColumn,
-    Index,
-    PrimaryGeneratedColumn
-} from 'typeorm';
+import {Entity} from 'typeorm';
 import Content from "./content.entity";
 
 @Entity()

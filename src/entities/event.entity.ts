@@ -1,13 +1,6 @@
-import {
-    BeforeInsert,
-    BeforeUpdate,
-    Column,
-    CreateDateColumn,
-    DeleteDateColumn,
-    Index,
-    PrimaryGeneratedColumn
-} from 'typeorm';
+import {Column, CreateDateColumn, DeleteDateColumn, Entity, JoinTable, ManyToMany} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
+import User from "./user.entity";
 
 export enum EventCategoryType {
     LEARNING = 'learning',
@@ -15,6 +8,7 @@ export enum EventCategoryType {
     OTHER = 'other',
 }
 
+@Entity()
 export default class Event extends LocalizedContent {
     @Column({
         type: 'enum',

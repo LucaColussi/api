@@ -1,10 +1,11 @@
 import {
-    BeforeInsert,
-    BeforeUpdate,
     Column,
     CreateDateColumn,
     DeleteDateColumn,
-    Index,
+    JoinColumn,
+    JoinTable,
+    ManyToMany,
+    ManyToOne,
     PrimaryGeneratedColumn
 } from 'typeorm';
 import User from "./user.entity";
