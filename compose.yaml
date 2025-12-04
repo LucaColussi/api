@@ -6,7 +6,7 @@ services:
         condition: service_healthy
         restart: true
     ports:
-      - "3000:80"
+      - "4000:80"
     environment:
       DB_HOST: db
 

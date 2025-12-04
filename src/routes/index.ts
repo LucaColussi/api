@@ -34,5 +34,9 @@ export const setRoutes = (app: Application) => {
 
     AuthRoute.setRoutes(router);
 
+    for (const r of router.stack) {
+        console.log(`[${r.method}] ${r.route?.path}, params: (${r.params})`);
+    }
+
     app.use('/api', router);
 }
