@@ -2,16 +2,13 @@ import {
     Column,
     CreateDateColumn,
     DeleteDateColumn,
-    Entity,
     JoinColumn,
     ManyToOne,
     PrimaryGeneratedColumn
 } from 'typeorm';
 import User from "./user.entity";
-import Content from "./content.entity";
 
-@Entity()
-export default class Report {
+export default abstract class Report {
     @PrimaryGeneratedColumn()
     id: number
 
@@ -21,10 +18,6 @@ export default class Report {
     @ManyToOne(() => User, user => user.id)
     @JoinColumn({name: 'author_id'})
     author: User;
-
-    @ManyToOne(() => Content, content => content.id)
-    @JoinColumn({name: 'content_id'})
-    content: Content;
 
     @DeleteDateColumn()
     deleted_at: Date;

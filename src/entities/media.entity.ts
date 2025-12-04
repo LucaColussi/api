@@ -1,14 +1,13 @@
-import {Column, Entity, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
-import LocalizedContent from "./localizedContent.entity";
+import {Column, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
 
-@Entity()
-export default class Media {
+export default abstract class Media {
     @PrimaryGeneratedColumn()
     id: number
 
     @Column()
     url: string
 
-    @ManyToOne(() => LocalizedContent, content => content.media)
-    content: LocalizedContent
+    static editable() {
+        return [];
+    }
 }

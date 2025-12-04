@@ -1,5 +1,6 @@
 import {Column, CreateDateColumn, DeleteDateColumn, Entity, JoinTable, ManyToMany} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
+import MediaEvent from "./mediaEvent.entity";
 import User from "./user.entity";
 
 export enum EventCategoryType {
@@ -16,6 +17,10 @@ export default class Event extends LocalizedContent {
         default: EventCategoryType.CLEANING,
     })
     category: EventCategoryType;
+
+    @OneToMany(() => MediaEvent, media => media.content)
+    @JoinColumn({name: 'media_id'})
+    media: MediaEvent[];
 
     @ManyToMany(() => User)
     @JoinTable({name: 'participants'})
