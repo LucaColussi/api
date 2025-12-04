@@ -40,7 +40,7 @@ export default class User {
     @BeforeInsert()
     @BeforeUpdate()
     sanitizeCredentials() {
-	this.username = this.username.toLowerCase();
+        this.username = this.username.toLowerCase();
         this.email = this.email.toLowerCase();
         this.password = bcrypt.hashSync(this.password, 12);
     }

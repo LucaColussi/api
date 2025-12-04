@@ -1,4 +1,12 @@
-import {PrimaryGeneratedColumn, ManyToOne, Column, CreateDateColumn, DeleteDateColumn, Entity} from 'typeorm';
+import {
+    Column,
+    CreateDateColumn,
+    DeleteDateColumn,
+    Entity,
+    JoinColumn,
+    ManyToOne,
+    PrimaryGeneratedColumn
+} from 'typeorm';
 import User from "./user.entity";
 import Content from "./content.entity";
 

@@ -7,6 +7,7 @@ import EventRoute from "./event.route";
 import MediaRoute from "./media.route";
 import PartnerRoute from "./partner.route";
 import PostRoute from "./post.route";
+import ReportRoute from "./report.route";
 import UserRoute from "./user.route";
 
 export const setRoutes = (app: Application) => {
@@ -17,6 +18,7 @@ export const setRoutes = (app: Application) => {
     MediaRoute.setRoutes(router);
     PartnerRoute.setRoutes(router);
     PostRoute.setRoutes(router);
+    ReportRoute.setRoutes(router);
     UserRoute.setRoutes(router);
 
     router.route('/').get((req: Request, res: Response) => res.status(HttpStatusCode.OK).json({

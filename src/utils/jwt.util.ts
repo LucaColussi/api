@@ -10,7 +10,3 @@ export function verifyUser(token: string) {
 export function signUser(payload: UserData) {
     return jwt.sign(payload, secretKey, {expiresIn: '1 day'});
 }
-
-export function signAirline(payload: { email: string, icao: string }) {
-    return jwt.sign(payload, secretKey, {expiresIn: '7 days'})
-}
