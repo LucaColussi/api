@@ -17,10 +17,6 @@ export default abstract class Content {
     @Column()
     description: string;
 
-    @ManyToMany(() => User)
-    @JoinTable({name: 'votes'})
-    votes: User[];
-
     @ManyToOne(() => User, user => user.id)
     @JoinColumn({name: 'author_id'})
     author: User;

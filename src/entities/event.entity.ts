@@ -32,6 +32,10 @@ export default class Event extends LocalizedContent {
     media: MediaEvent[];
 
     @ManyToMany(() => User)
+    @JoinTable({name: 'event_votes'})
+    votes: User[];
+
+    @ManyToMany(() => User)
     @JoinTable({name: 'participants'})
     participants: User[];
 

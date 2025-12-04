@@ -1,6 +1,7 @@
-import {Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToMany} from 'typeorm';
+import {Column, ManyToMany, JoinTable, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToMany} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
 import MediaPost from "./mediaPost.entity";
+import User from "./user.entity";
 
 export enum PostCategoryType {
     HURRICANE = 'hurricane',
@@ -22,6 +23,10 @@ export default class Post extends LocalizedContent {
     @OneToMany(() => MediaPost, media => media.content)
     @JoinColumn({name: 'media_id'})
     media: MediaPost[];
+
+    @ManyToMany(() => User)
+    @JoinTable({name: 'post_votes'})
+    votes: User[];
 
     @DeleteDateColumn()
     deleted_at: Date;
