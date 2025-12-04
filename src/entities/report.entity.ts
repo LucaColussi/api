@@ -1,11 +1,4 @@
-import {
-    Column,
-    CreateDateColumn,
-    DeleteDateColumn,
-    JoinColumn,
-    ManyToOne,
-    PrimaryGeneratedColumn
-} from 'typeorm';
+import {Column, CreateDateColumn, DeleteDateColumn, JoinColumn, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
 import User from "./user.entity";
 
 export default abstract class Report {

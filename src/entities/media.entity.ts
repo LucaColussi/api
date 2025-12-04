@@ -1,4 +1,4 @@
-import {Column, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
+import {Column, PrimaryGeneratedColumn} from 'typeorm';
 
 export default abstract class Media {
     @PrimaryGeneratedColumn()

@@ -4,10 +4,13 @@ import AuthRoute from "./auth.route";
 import AdminRoute from "./admin.route";
 import CommentRoute from "./comment.route";
 import EventRoute from "./event.route";
-import MediaRoute from "./media.route";
+import MediaEventRoute from "./mediaEvent.route";
+import MediaPostRoute from "./mediaPost.route";
 import PartnerRoute from "./partner.route";
 import PostRoute from "./post.route";
-import ReportRoute from "./report.route";
+import ReportCommentRoute from "./reportComment.route";
+import ReportEventRoute from "./reportEvent.route";
+import ReportPostRoute from "./reportPost.route";
 import UserRoute from "./user.route";
 
 export const setRoutes = (app: Application) => {
@@ -15,10 +18,13 @@ export const setRoutes = (app: Application) => {
     AdminRoute.setRoutes(router);
     CommentRoute.setRoutes(router);
     EventRoute.setRoutes(router);
-    MediaRoute.setRoutes(router);
+    MediaEventRoute.setRoutes(router);
+    MediaPostRoute.setRoutes(router);
     PartnerRoute.setRoutes(router);
     PostRoute.setRoutes(router);
-    ReportRoute.setRoutes(router);
+    ReportCommentRoute.setRoutes(router);
+    ReportEventRoute.setRoutes(router);
+    ReportPostRoute.setRoutes(router);
     UserRoute.setRoutes(router);
 
     router.route('/').get((req: Request, res: Response) => res.status(HttpStatusCode.OK).json({

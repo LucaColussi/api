@@ -1,4 +1,4 @@
-import {Column, Entity, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
+import {Entity, ManyToOne} from 'typeorm';
 import Media from "./media.entity";
 import Event from "./event.entity";
 

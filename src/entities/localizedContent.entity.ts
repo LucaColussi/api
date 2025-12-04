@@ -1,4 +1,4 @@
-import {Column, JoinColumn, OneToMany} from 'typeorm';
+import {Column} from 'typeorm';
 import Content from "./content.entity";
 
 export default abstract class LocalizedContent extends Content {

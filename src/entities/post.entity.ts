@@ -1,4 +1,4 @@
-import {Column, CreateDateColumn, DeleteDateColumn, OneToMany, JoinColumn, Entity} from 'typeorm';
+import {Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToMany} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
 import MediaPost from "./mediaPost.entity";
 
