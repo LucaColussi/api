@@ -1,15 +1,5 @@
-import {
-    Column,
-    CreateDateColumn,
-    DeleteDateColumn,
-    Entity,
-    JoinColumn,
-    JoinTable,
-    ManyToMany,
-    OneToMany
-} from 'typeorm';
+import {Column, Entity, JoinTable, ManyToMany,} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
-import MediaEvent from "./mediaEvent.entity";
 import User from "./user.entity";
 
 export enum EventCategoryType {
@@ -27,10 +17,6 @@ export default class Event extends LocalizedContent {
     })
     category: EventCategoryType;
 
-    @OneToMany(() => MediaEvent, media => media.content)
-    @JoinColumn({name: 'media_id'})
-    media: MediaEvent[];
-
     @ManyToMany(() => User)
     @JoinTable({name: 'event_votes'})
     votes: User[];
@@ -47,12 +33,6 @@ export default class Event extends LocalizedContent {
 
     @Column()
     end_date: Date;
-
-    @DeleteDateColumn()
-    deleted_at: Date;
-
-    @CreateDateColumn()
-    created_at: Date;
 
     static editable() {
         return LocalizedContent.editable().concat(['start_date', 'end_date', 'category', 'max_participants']);

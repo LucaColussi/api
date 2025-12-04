@@ -2,22 +2,24 @@ import {
     Column,
     CreateDateColumn,
     DeleteDateColumn,
+    Entity,
     JoinColumn,
-    JoinTable,
-    ManyToMany,
     ManyToOne,
-    PrimaryGeneratedColumn
+    PrimaryGeneratedColumn,
+    TableInheritance
 } from 'typeorm';
 import User from "./user.entity";
 
-export default abstract class Content {
+@Entity()
+@TableInheritance({column: {type: "varchar", name: "type"}})
+export default class Content {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column()
+    @Column({length: 2000})
     description: string;
 
-    @ManyToOne(() => User, user => user.id)
+    @ManyToOne(() => User)
     @JoinColumn({name: 'author_id'})
     author: User;
 

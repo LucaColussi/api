@@ -27,12 +27,12 @@ export const setRoutes = (app: Application) => {
     ReportPostRoute.setRoutes(router);
     UserRoute.setRoutes(router);
 
+    AuthRoute.setRoutes(router);
+
     router.route('/').get((req: Request, res: Response) => res.status(HttpStatusCode.OK).json({
         api_version: "1.0",
         endpoints: []
     }));
-
-    AuthRoute.setRoutes(router);
 
     app.use('/api', router);
 }
