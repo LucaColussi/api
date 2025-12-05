@@ -14,7 +14,7 @@ export const AppDataSource = new DataSource({
 
 export const connectDB = () => AppDataSource.initialize()
     .then(() => {
-        console.log('Connected to Postgres')
+        console.log('Connected to Postgres');
     }).catch(err => {
         console.error('Error when connecting to database, error:', err);
         throw err;

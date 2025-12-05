@@ -36,12 +36,12 @@ function handleSignals(server: any): void {
 async function initApp(): Promise<void> {
     try {
         await connectDB();
+
         AdminController.getCount().then((count: number) => {
             if (count === 0) AdminController.insert({username: 'admin', email: 'a@a.c', password: 'a'}).then(() => {
                 console.log('Admin inserted');
             });
         });
-
 
         const app = express();
 
