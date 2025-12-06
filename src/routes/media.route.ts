@@ -66,7 +66,7 @@ export default class MediaRoute extends BaseRoute {
          *       404:
          *         description: Media not found
          */
-        router.route(`${this.route}/:id`).get(auth(UserAll), this.getOne.bind(this));
+        router.route(`${this.route}/:id`).get(this.getOne.bind(this));
         /**
          * @openapi
          * /media:
