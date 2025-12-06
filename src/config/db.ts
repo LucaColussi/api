@@ -1,4 +1,12 @@
 import {DataSource} from 'typeorm';
+import UserClass, {Admin, Partner, User} from '../entities/user.entity';
+import Content from '../entities/content.entity';
+import LocalizedContent from '../entities/localizedContent.entity';
+import Post from '../entities/post.entity';
+import Event from '../entities/event.entity';
+import Comment from '../entities/comment.entity';
+import Media from '../entities/media.entity';
+import Report from '../entities/report.entity';
 
 export const AppDataSource = new DataSource({
     type: "postgres",
@@ -7,7 +15,11 @@ export const AppDataSource = new DataSource({
     username: process.env.DB_USER || "postgres",
     password: process.env.DB_PASS || "postgres",
     database: process.env.DB_NAME || "postgres",
-    entities: ["dist/entities/*.js"],
+    entities: [
+        UserClass, Admin, Partner, User,
+        Content, LocalizedContent, Post, Event, Comment,
+        Media, Report
+    ],
     synchronize: Boolean(process.env.DB_SYNC ?? true),
     logging: Boolean(process.env.LOGGING),
 });

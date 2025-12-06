@@ -9,10 +9,156 @@ export default class EventRoute extends BaseRoute {
     static route = '/event';
 
     static setRoutes(router: Router) {
+        /**
+         * @openapi
+         * /events:
+         *   get:
+         *     summary: Get all events
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - $ref: '#/components/parameters/skip'
+         *       - $ref: '#/components/parameters/limit'
+         *       - $ref: '#/components/parameters/sort'
+         *       - $ref: '#/components/parameters/order'
+         *     responses:
+         *       200:
+         *         description: List of events
+         *         content:
+         *           application/json:
+         *             schema:
+         *               type: array
+         *               items:
+         *                 $ref: '#/components/schemas/Event'
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         */
         router.route(`${this.route}s`).get(auth(UserAll), this.getAll.bind(this));
+        /**
+         * @openapi
+         * /event/{id}:
+         *   get:
+         *     summary: Get an event by ID
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     responses:
+         *       200:
+         *         description: Event data
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Event'
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Event not found
+         */
         router.route(`${this.route}/:id`).get(auth(UserAll), this.getOne.bind(this));
+        /**
+         * @openapi
+         * /event:
+         *   post:
+         *     summary: Create a new event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             $ref: '#/components/schemas/Event'
+         *     responses:
+         *       201:
+         *         description: Event created successfully
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Event'
+         *       400:
+         *         description: Invalid input
+         *       401:
+         *         description: Unauthorized (requires partner role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         */
         router.route(this.route).post(auth([UserRole.partner]), this.insert.bind(this));
+        /**
+         * @openapi
+         * /event/{id}:
+         *   put:
+         *     summary: Update an event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             $ref: '#/components/schemas/Event'
+         *     responses:
+         *       200:
+         *         description: Event updated successfully
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Event'
+         *       400:
+         *         description: Invalid input
+         *       401:
+         *         description: Unauthorized (requires partner role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Event not found
+         */
         router.route(`${this.route}/:id`).put(auth([UserRole.partner]), this.update.bind(this));
+        /**
+         * @openapi
+         * /event/{id}:
+         *   delete:
+         *     summary: Delete an event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     responses:
+         *       200:
+         *         description: Event deleted successfully
+         *       401:
+         *         description: Unauthorized (requires partner or admin role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Event not found
+         */
         router.route(`${this.route}/:id`).delete(auth(UserSpecial), this.remove.bind(this));
     }
 }

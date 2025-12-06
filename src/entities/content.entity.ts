@@ -4,12 +4,52 @@ import {
     DeleteDateColumn,
     Entity,
     JoinColumn,
+    JoinTable,
+    ManyToMany,
     ManyToOne,
     PrimaryGeneratedColumn,
     TableInheritance
 } from 'typeorm';
-import User from "./user.entity";
+import UserClass from "./user.entity";
 
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     Content:
+ *       type: object
+ *       description: Base schema for all content types (Post, Event, Comment)
+ *       required:
+ *         - description
+ *         - author
+ *       properties:
+ *         id:
+ *           type: integer
+ *           example: 1
+ *           description: Auto-generated content ID
+ *         description:
+ *           type: string
+ *           maxLength: 2000
+ *           example: "Content description"
+ *           description: Content text
+ *         author:
+ *           $ref: '#/components/schemas/UserClass'
+ *         deleted_at:
+ *           type: string
+ *           format: date-time
+ *           nullable: true
+ *           description: Timestamp of soft deletion
+ *         created_at:
+ *           type: string
+ *           format: date-time
+ *           description: Creation timestamp
+ *       discriminator:
+ *         propertyName: type
+ *         mapping:
+ *           Post: '#/components/schemas/Post'
+ *           Event: '#/components/schemas/Event'
+ *           Comment: '#/components/schemas/Comment'
+ */
 @Entity()
 @TableInheritance({column: {type: "varchar", name: "type"}})
 export default class Content {
@@ -19,9 +59,13 @@ export default class Content {
     @Column({length: 2000})
     description: string;
 
-    @ManyToOne(() => User)
+    @ManyToOne(() => UserClass)
     @JoinColumn({name: 'author_id'})
-    author: User;
+    author: UserClass;
+
+    @ManyToMany(() => UserClass)
+    @JoinTable({name: 'votes'})
+    votes: UserClass[];
 
     @DeleteDateColumn()
     deleted_at: Date;

@@ -2,7 +2,7 @@ import {Request, Response, Router} from "express";
 import {HttpStatusCode} from "../utils/httpStatusCode";
 import {getUser} from "../utils/user.util";
 import {signUser} from "../utils/jwt.util";
-import User from "../entities/user.entity";
+import {User} from "../entities/user.entity";
 import UserController from "../controllers/user.controller";
 
 export default class AuthRoute {

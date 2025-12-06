@@ -9,10 +9,156 @@ export default class PostRoute extends BaseRoute {
     static route = '/post';
 
     static setRoutes(router: Router) {
+        /**
+         * @openapi
+         * /posts:
+         *   get:
+         *     summary: Get all posts
+         *     tags: [Post]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - $ref: '#/components/parameters/skip'
+         *       - $ref: '#/components/parameters/limit'
+         *       - $ref: '#/components/parameters/sort'
+         *       - $ref: '#/components/parameters/order'
+         *     responses:
+         *       200:
+         *         description: List of posts
+         *         content:
+         *           application/json:
+         *             schema:
+         *               type: array
+         *               items:
+         *                 $ref: '#/components/schemas/Post'
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         */
         router.route(`${this.route}s`).get(auth(UserAll), this.getAll.bind(this));
+        /**
+         * @openapi
+         * /post/{id}:
+         *   get:
+         *     summary: Get a post by ID
+         *     tags: [Post]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Post ID
+         *     responses:
+         *       200:
+         *         description: Post data
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Post'
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Post not found
+         */
         router.route(`${this.route}/:id`).get(auth(UserAll), this.getOne.bind(this));
+        /**
+         * @openapi
+         * /post:
+         *   post:
+         *     summary: Create a new post
+         *     tags: [Post]
+         *     security:
+         *       - bearerAuth: []
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             $ref: '#/components/schemas/Post'
+         *     responses:
+         *       201:
+         *         description: Post created successfully
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Post'
+         *       400:
+         *         description: Invalid input
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         */
         router.route(this.route).post(auth(UserUsers), this.insert.bind(this));
+        /**
+         * @openapi
+         * /post/{id}:
+         *   put:
+         *     summary: Update a post
+         *     tags: [Post]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Post ID
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             $ref: '#/components/schemas/Post'
+         *     responses:
+         *       200:
+         *         description: Post updated successfully
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Post'
+         *       400:
+         *         description: Invalid input
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Post not found
+         */
         router.route(`${this.route}/:id`).put(auth(UserUsers), this.update.bind(this));
+        /**
+         * @openapi
+         * /post/{id}:
+         *   delete:
+         *     summary: Delete a post
+         *     tags: [Post]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Post ID
+         *     responses:
+         *       200:
+         *         description: Post deleted successfully
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Post not found
+         */
         router.route(`${this.route}/:id`).delete(auth(UserAll), this.remove.bind(this));
     }
 }

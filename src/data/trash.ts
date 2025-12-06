@@ -1,13 +1,11 @@
 import {AppDataSource, connectDB, disconnectDB} from '../config/db';
 
-import Admin from "../entities/admin.entity";
 import Comment from "../entities/comment.entity";
 import Event from "../entities/event.entity";
 import Media from "../entities/media.entity";
-import Partner from "../entities/partner.entity";
 import Post from "../entities/post.entity";
 import Report from "../entities/report.entity";
-import User from "../entities/user.entity";
+import {User, Admin, Partner} from "../entities/user.entity";
 
 (async () => {
     await connectDB();

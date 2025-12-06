@@ -38,7 +38,7 @@ async function initApp(): Promise<void> {
         await connectDB();
 
         AdminController.getCount().then((count: number) => {
-            if (count === 0) AdminController.insert({username: 'admin', email: 'a@a.c', password: 'a'}).then(() => {
+            if (count === 0) AdminController.insert({email: 'a@a.c', password: 'a'}).then(() => {
                 console.log('Admin inserted');
             });
         });
