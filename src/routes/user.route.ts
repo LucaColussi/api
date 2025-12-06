@@ -36,7 +36,7 @@ export default class UserRoute extends BaseRoute {
          *       403:
          *         $ref: '#/components/responses/Forbidden'
          */
-        router.route(`${this.route}s`).get(auth([UserRole.admin]), this.getAll.bind(this));
+        router.route(`${this.route}s`).get(this.getAll.bind(this));
         /**
          * @openapi
          * /user/{id}:
@@ -66,7 +66,7 @@ export default class UserRoute extends BaseRoute {
          *       404:
          *         description: User not found
          */
-        router.route(`${this.route}/:id`).get(auth(UserAll), this.getOne.bind(this));
+        router.route(`${this.route}/:id`).get(this.getOne.bind(this));
         /**
          * @openapi
          * /user:

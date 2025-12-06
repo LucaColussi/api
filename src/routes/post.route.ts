@@ -36,7 +36,7 @@ export default class PostRoute extends BaseRoute {
          *       403:
          *         $ref: '#/components/responses/Forbidden'
          */
-        router.route(`${this.route}s`).get(auth(UserAll), this.getAll.bind(this));
+        router.route(`${this.route}s`).get(this.getAll.bind(this));
         /**
          * @openapi
          * /post/{id}:
@@ -66,7 +66,7 @@ export default class PostRoute extends BaseRoute {
          *       404:
          *         description: Post not found
          */
-        router.route(`${this.route}/:id`).get(auth(UserAll), this.getOne.bind(this));
+        router.route(`${this.route}/:id`).get(this.getOne.bind(this));
         /**
          * @openapi
          * /post:
