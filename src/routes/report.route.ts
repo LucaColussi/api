@@ -9,10 +9,119 @@ export default class ReportRoute extends BaseRoute {
     static route = '/report';
 
     static setRoutes(router: Router) {
+        /**
+         * @openapi
+         * /reports:
+         *   get:
+         *     summary: Get all reports
+         *     tags: [Report]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - $ref: '#/components/parameters/skip'
+         *       - $ref: '#/components/parameters/limit'
+         *       - $ref: '#/components/parameters/sort'
+         *       - $ref: '#/components/parameters/order'
+         *     responses:
+         *       200:
+         *         description: List of reports
+         *         content:
+         *           application/json:
+         *             schema:
+         *               type: array
+         *               items:
+         *                 $ref: '#/components/schemas/Report'
+         *       401:
+         *         description: Unauthorized (requires admin role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         */
         router.route(`${this.route}s`).get(auth([UserRole.admin]), this.getAll.bind(this));
+        /**
+         * @openapi
+         * /report/{id}:
+         *   get:
+         *     summary: Get a report by ID
+         *     tags: [Report]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Report ID
+         *     responses:
+         *       200:
+         *         description: Report data
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Report'
+         *       401:
+         *         description: Unauthorized (requires admin role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Report not found
+         */
         router.route(`${this.route}/:id`).get(auth([UserRole.admin]), this.getOne.bind(this));
+        /**
+         * @openapi
+         * /report:
+         *   post:
+         *     summary: Create a new report
+         *     tags: [Report]
+         *     security:
+         *       - bearerAuth: []
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             $ref: '#/components/schemas/Report'
+         *     responses:
+         *       201:
+         *         description: Report created successfully
+         *         content:
+         *           application/json:
+         *             schema:
+         *               $ref: '#/components/schemas/Report'
+         *       400:
+         *         description: Invalid input
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         */
         router.route(this.route).post(auth(UserUsers), this.insert.bind(this));
         // router.route(`${this.route}/:id`).put(auth(UserUsers), this.update.bind(this));
+        /**
+         * @openapi
+         * /report/{id}:
+         *   delete:
+         *     summary: Delete a report
+         *     tags: [Report]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Report ID
+         *     responses:
+         *       200:
+         *         description: Report deleted successfully
+         *       401:
+         *         description: Unauthorized (requires admin role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Report not found
+         */
         router.route(`${this.route}/:id`).delete(auth([UserRole.admin]), this.remove.bind(this));
     }
 }

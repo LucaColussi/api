@@ -16,6 +16,9 @@ ENV JWT_SECRET='rSkD$*L0@iS6G*'
 COPY package*.json ./
 RUN npm install
 
+# Install ts-node and nodemon globally for development
+RUN npm install -g ts-node nodemon
+
 COPY . .
 
 RUN npm run build

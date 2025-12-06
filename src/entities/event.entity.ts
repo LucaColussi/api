@@ -1,6 +1,6 @@
-import {Column, Entity, JoinTable, ManyToMany,} from 'typeorm';
+import {ChildEntity, Column, JoinTable, ManyToMany,} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
-import User from "./user.entity";
+import {User} from "./user.entity";
 
 export enum EventCategoryType {
     LEARNING = 'learning',
@@ -8,7 +8,83 @@ export enum EventCategoryType {
     OTHER = 'other',
 }
 
-@Entity()
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     EventCategoryType:
+ *       type: string
+ *       enum:
+ *         - learning
+ *         - cleaning
+ *         - other
+ *       description: Category type for events
+ *     Event:
+ *       type: object
+ *       required:
+ *         - description
+ *         - latitude
+ *         - longitude
+ *         - category
+ *         - max_participants
+ *         - start_date
+ *         - end_date
+ *       properties:
+ *         id:
+ *           type: integer
+ *           example: 1
+ *           description: Auto-generated event ID
+ *         description:
+ *           type: string
+ *           example: "Community cleanup event"
+ *           description: Event description
+ *         latitude:
+ *           type: number
+ *           format: float
+ *           example: 45.4642
+ *           description: Event location latitude
+ *         longitude:
+ *           type: number
+ *           format: float
+ *           example: 9.1900
+ *           description: Event location longitude
+ *         category:
+ *           $ref: '#/components/schemas/EventCategoryType'
+ *         votes:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/User'
+ *           description: Users who voted on this event
+ *         participants:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/User'
+ *           description: Users participating in this event
+ *         max_participants:
+ *           type: integer
+ *           example: 50
+ *           description: Maximum number of participants allowed
+ *         start_date:
+ *           type: string
+ *           format: date-time
+ *           description: Event start date and time
+ *         end_date:
+ *           type: string
+ *           format: date-time
+ *           description: Event end date and time
+ *         author:
+ *           $ref: '#/components/schemas/User'
+ *         deleted_at:
+ *           type: string
+ *           format: date-time
+ *           nullable: true
+ *           description: Timestamp of soft deletion
+ *         created_at:
+ *           type: string
+ *           format: date-time
+ *           description: Creation timestamp
+ */
+@ChildEntity()
 export default class Event extends LocalizedContent {
     @Column({
         type: 'enum',

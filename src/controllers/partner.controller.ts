@@ -1,4 +1,4 @@
-import Partner from '../entities/partner.entity'
+import {Partner} from '../entities/user.entity'
 import BaseController from './base';
 
 export default class PartnerController extends BaseController {
