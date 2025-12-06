@@ -7,7 +7,7 @@ import {
     ManyToOne,
     PrimaryGeneratedColumn,
 } from 'typeorm';
-import {User} from "./user.entity";
+import UserClass from "./user.entity";
 import Content from "./content.entity";
 
 /**
@@ -31,7 +31,7 @@ import Content from "./content.entity";
  *           example: "Inappropriate content"
  *           description: Reason for the report
  *         author:
- *           $ref: '#/components/schemas/User'
+ *           $ref: '#/components/schemas/UserClass'
  *         content:
  *           $ref: '#/components/schemas/Content'
  *         deleted_at:
@@ -52,9 +52,9 @@ export default abstract class Report {
     @Column({length: 1000})
     reason: string;
 
-    @ManyToOne(() => User)
+    @ManyToOne(() => UserClass)
     @JoinColumn({name: 'author_id'})
-    author: User;
+    author: UserClass;
 
     @ManyToOne(() => Content)
     @JoinColumn({name: 'content_id'})

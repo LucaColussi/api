@@ -1,6 +1,6 @@
 import {ChildEntity, Column, JoinTable, ManyToMany,} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
-import {User} from "./user.entity";
+import UserClass from "./user.entity";
 
 export enum EventCategoryType {
     LEARNING = 'learning',
@@ -53,12 +53,12 @@ export enum EventCategoryType {
  *         votes:
  *           type: array
  *           items:
- *             $ref: '#/components/schemas/User'
+ *             $ref: '#/components/schemas/UserClass'
  *           description: Users who voted on this event
  *         participants:
  *           type: array
  *           items:
- *             $ref: '#/components/schemas/User'
+ *             $ref: '#/components/schemas/UserClass'
  *           description: Users participating in this event
  *         max_participants:
  *           type: integer
@@ -93,13 +93,13 @@ export default class Event extends LocalizedContent {
     })
     category: EventCategoryType;
 
-    @ManyToMany(() => User)
+    @ManyToMany(() => UserClass)
     @JoinTable({name: 'event_votes'})
-    votes: User[];
+    votes: UserClass[];
 
-    @ManyToMany(() => User)
+    @ManyToMany(() => UserClass)
     @JoinTable({name: 'participants'})
-    participants: User[];
+    participants: UserClass[];
 
     @Column({type: 'int'})
     max_participants: number;
@@ -111,6 +111,6 @@ export default class Event extends LocalizedContent {
     end_date: Date;
 
     static editable() {
-        return LocalizedContent.editable().concat(['start_date', 'end_date', 'category', 'max_participants']);
+        return super.editable().concat(['start_date', 'end_date', 'category', 'max_participants']);
     }
 }

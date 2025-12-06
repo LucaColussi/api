@@ -4,11 +4,13 @@ import {
     DeleteDateColumn,
     Entity,
     JoinColumn,
+    JoinTable,
+    ManyToMany,
     ManyToOne,
     PrimaryGeneratedColumn,
     TableInheritance
 } from 'typeorm';
-import {User} from "./user.entity";
+import UserClass from "./user.entity";
 
 /**
  * @openapi
@@ -31,7 +33,7 @@ import {User} from "./user.entity";
  *           example: "Content description"
  *           description: Content text
  *         author:
- *           $ref: '#/components/schemas/User'
+ *           $ref: '#/components/schemas/UserClass'
  *         deleted_at:
  *           type: string
  *           format: date-time
@@ -57,9 +59,13 @@ export default class Content {
     @Column({length: 2000})
     description: string;
 
-    @ManyToOne(() => User)
+    @ManyToOne(() => UserClass)
     @JoinColumn({name: 'author_id'})
-    author: User;
+    author: UserClass;
+
+    @ManyToMany(() => UserClass)
+    @JoinTable({name: 'votes'})
+    votes: UserClass[];
 
     @DeleteDateColumn()
     deleted_at: Date;

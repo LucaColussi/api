@@ -1,12 +1,14 @@
 import {
     BeforeInsert,
-    BeforeUpdate, ChildEntity,
+    BeforeUpdate,
+    ChildEntity,
     Column,
     CreateDateColumn,
     DeleteDateColumn,
     Entity,
     Index,
-    PrimaryGeneratedColumn, TableInheritance
+    PrimaryGeneratedColumn,
+    TableInheritance
 } from 'typeorm';
 import bcrypt from "bcrypt";
 
@@ -50,9 +52,8 @@ import bcrypt from "bcrypt";
  *           Partner: '#/components/schemas/Partner'
  *           User: '#/components/schemas/User'
  */
-// TODO: check if name user gives any problems with postgres
 @Entity()
-@TableInheritance({ column: { type: "varchar", name: "role" } })
+@TableInheritance({column: {type: "varchar", name: "role"}})
 export default class UserClass {
     @PrimaryGeneratedColumn()
     id: number;
@@ -165,6 +166,10 @@ export class Partner extends UserClass {
     @Index()
     @Column({unique: true})
     name: string;
+
+    static editable() {
+        return super.editable().concat(['name']);
+    }
 }
 
 /**
@@ -205,9 +210,14 @@ export class Partner extends UserClass {
  *           format: date-time
  *           description: Creation timestamp
  */
+// TODO: check if name user gives any problems with postgres
 @ChildEntity()
 export class User extends UserClass {
     @Index()
     @Column({unique: true})
     username: string;
+
+    static editable() {
+        return super.editable().concat(['username']);
+    }
 }

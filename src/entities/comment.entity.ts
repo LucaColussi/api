@@ -1,8 +1,6 @@
-import {ChildEntity, Column, JoinColumn, JoinTable, ManyToMany, ManyToOne} from 'typeorm';
-import {User} from "./user.entity";
+import {ChildEntity, ManyToOne} from 'typeorm';
 import Content from "./content.entity";
 import LocalizedContent from "./localizedContent.entity";
-
 
 /**
  * @openapi
@@ -25,11 +23,11 @@ import LocalizedContent from "./localizedContent.entity";
  *           example: "This is a comment"
  *           description: Comment text content
  *         author:
- *           $ref: '#/components/schemas/User'
+ *           $ref: '#/components/schemas/UserClass'
  *         votes:
  *           type: array
  *           items:
- *             $ref: '#/components/schemas/User'
+ *             $ref: '#/components/schemas/UserClass'
  *           description: Users who voted on this comment
  *         content:
  *           $ref: '#/components/schemas/LocalizedContent'
@@ -45,14 +43,10 @@ import LocalizedContent from "./localizedContent.entity";
  */
 @ChildEntity()
 export default class Comment extends Content {
-    @ManyToMany(() => User)
-    @JoinTable({name: 'comment_votes'})
-    votes: User[];
-
     @ManyToOne(() => LocalizedContent, content => content.comments)
     content: LocalizedContent;
 
     static editable() {
-        return ['description'];
+        return super.editable();
     }
 }

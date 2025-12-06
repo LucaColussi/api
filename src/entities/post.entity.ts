@@ -1,6 +1,5 @@
-import {ChildEntity, Column, JoinTable, ManyToMany} from 'typeorm';
+import {ChildEntity, Column} from 'typeorm';
 import LocalizedContent from "./localizedContent.entity";
-import {User} from "./user.entity";
 
 export enum PostCategoryType {
     HURRICANE = 'hurricane',
@@ -54,10 +53,10 @@ export enum PostCategoryType {
  *         votes:
  *           type: array
  *           items:
- *             $ref: '#/components/schemas/User'
+ *             $ref: '#/components/schemas/UserClass'
  *           description: Users who voted on this post
  *         author:
- *           $ref: '#/components/schemas/User'
+ *           $ref: '#/components/schemas/UserClass'
  *         deleted_at:
  *           type: string
  *           format: date-time
@@ -77,11 +76,7 @@ export default class Post extends LocalizedContent {
     })
     category: PostCategoryType;
 
-    @ManyToMany(() => User)
-    @JoinTable({name: 'post_votes'})
-    votes: User[];
-
     static editable() {
-        return LocalizedContent.editable().concat(['category']);
+        return super.editable().concat(['category']);
     }
 }

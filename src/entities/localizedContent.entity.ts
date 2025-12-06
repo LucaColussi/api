@@ -58,6 +58,6 @@ export default class LocalizedContent extends Content {
     media: Media[];
 
     static editable() {
-        return Content.editable().concat(['latitude', 'longitude']);
+        return super.editable().concat(['latitude', 'longitude']);
     }
 }
