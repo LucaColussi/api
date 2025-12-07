@@ -31,10 +31,17 @@ export default class CommentRoute extends BaseRoute {
          *               type: array
          *               items:
          *                 $ref: '#/components/schemas/Comment'
-         *       401:
-         *         description: Unauthorized
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
+         *   head:
+         *     summary: Get comment count
+         *     tags: [Comment]
+         *     responses:
+         *       200:
+         *         description: Returns count in Total-Items header
+         *         headers:
+         *           Total-Items:
+         *             schema:
+         *               type: integer
+         *             description: Total number of comments
          */
         router.route(`${this.route}s`).get(this.getAll.bind(this));
         /**
@@ -59,10 +66,6 @@ export default class CommentRoute extends BaseRoute {
          *           application/json:
          *             schema:
          *               $ref: '#/components/schemas/Comment'
-         *       401:
-         *         description: Unauthorized
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
          *       404:
          *         description: Comment not found
          */

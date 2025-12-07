@@ -35,6 +35,21 @@ export default class ReportRoute extends BaseRoute {
          *         description: Unauthorized (requires admin role)
          *       403:
          *         $ref: '#/components/responses/Forbidden'
+         *   head:
+         *     summary: Get report count
+         *     tags: [Report]
+         *     responses:
+         *       200:
+         *         description: Returns count in Total-Items header
+         *         headers:
+         *           Total-Items:
+         *             schema:
+         *               type: integer
+         *             description: Total number of reports
+         *       401:
+         *         description: Unauthorized (requires admin role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
          */
         router.route(`${this.route}s`).get(auth([UserRole.admin]), this.getAll.bind(this));
         /**

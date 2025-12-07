@@ -31,10 +31,17 @@ export default class PostRoute extends BaseRoute {
          *               type: array
          *               items:
          *                 $ref: '#/components/schemas/Post'
-         *       401:
-         *         description: Unauthorized
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
+         *   head:
+         *     summary: Get post count
+         *     tags: [Post]
+         *     responses:
+         *       200:
+         *         description: Returns count in Total-Items header
+         *         headers:
+         *           Total-Items:
+         *             schema:
+         *               type: integer
+         *             description: Total number of posts
          */
         router.route(`${this.route}s`).get(this.getAll.bind(this));
         /**
@@ -59,10 +66,6 @@ export default class PostRoute extends BaseRoute {
          *           application/json:
          *             schema:
          *               $ref: '#/components/schemas/Post'
-         *       401:
-         *         description: Unauthorized
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
          *       404:
          *         description: Post not found
          */
