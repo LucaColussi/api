@@ -38,10 +38,17 @@ export default class UserRoute extends BaseRoute {
          *               type: array
          *               items:
          *                 $ref: '#/components/schemas/User'
-         *       401:
-         *         description: Unauthorized (requires admin role)
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
+         *   head:
+         *     summary: Get user count
+         *     tags: [User]
+         *     responses:
+         *       200:
+         *         description: Returns count in Total-Items header
+         *         headers:
+         *           Total-Items:
+         *             schema:
+         *               type: integer
+         *             description: Total number of users
          */
         router.route(`${this.route}s`).get(this.getAll.bind(this));
         /**
@@ -66,45 +73,10 @@ export default class UserRoute extends BaseRoute {
          *           application/json:
          *             schema:
          *               $ref: '#/components/schemas/User'
-         *       401:
-         *         description: Unauthorized
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
          *       404:
          *         description: User not found
          */
         router.route(`${this.route}/:id`).get(this.getOne.bind(this));
-        /**
-         * @openapi
-         * /user:
-         *   post:
-         *     summary: Create a new user
-         *     tags: [User]
-         *     security:
-         *       - bearerAuth: []
-         *     requestBody:
-         *       required: true
-         *       content:
-         *         application/json:
-         *           schema:
-         *             $ref: '#/components/schemas/User'
-         *     responses:
-         *       201:
-         *         description: User created successfully
-         *         content:
-         *           application/json:
-         *             schema:
-         *               $ref: '#/components/schemas/User'
-         *       400:
-         *         description: Invalid input
-         *       401:
-         *         description: Unauthorized
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
-         *       409:
-         *         description: Conflict (user already exists)
-         */
-        router.route(this.route).post(auth(UserUsers), this.insert.bind(this));
         /**
          * @openapi
          * /user/{id}:

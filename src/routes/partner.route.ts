@@ -35,6 +35,21 @@ export default class PartnerRoute extends BaseRoute {
          *         description: Unauthorized
          *       403:
          *         $ref: '#/components/responses/Forbidden'
+         *   head:
+         *     summary: Get partner count
+         *     tags: [Partner]
+         *     responses:
+         *       200:
+         *         description: Returns count in Total-Items header
+         *         headers:
+         *           Total-Items:
+         *             schema:
+         *               type: integer
+         *             description: Total number of partners
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
          */
         router.route(`${this.route}s`).get(this.getAll.bind(this));
         /**
@@ -59,10 +74,6 @@ export default class PartnerRoute extends BaseRoute {
          *           application/json:
          *             schema:
          *               $ref: '#/components/schemas/Partner'
-         *       401:
-         *         description: Unauthorized
-         *       403:
-         *         $ref: '#/components/responses/Forbidden'
          *       404:
          *         description: Partner not found
          */
