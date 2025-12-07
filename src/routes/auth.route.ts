@@ -8,7 +8,7 @@ import UserController from "../controllers/user.controller";
 export default class AuthRoute {
     static async login(req: Request, res: Response) {
         if (!req.body) return res.status(HttpStatusCode.BadRequest).json({error: 'missing body'});
-        if (!req.body['username'] || !req.body['email'] || !req.body['password'])
+        if (!req.body['email'] || !req.body['password'])
             return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
 
         const email = (req.body['email'] as string).toLowerCase();
