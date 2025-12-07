@@ -3,10 +3,17 @@ import UserController from "../controllers/user.controller";
 import {Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
+import {Request} from "express";
 
 export default class UserRoute extends BaseRoute {
     static controller = UserController;
     static route = '/user';
+
+    static override getOneCondition(req: Request) {
+        const args = super.getOneCondition(req);
+        if (req.user?.role === UserRole.user) args.where[this.controller.pk] = req.user!.id;
+        return args;
+    }
 
     static setRoutes(router: Router) {
         /**
