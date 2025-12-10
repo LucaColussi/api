@@ -1,12 +1,19 @@
 import BaseRoute from './base';
 import PartnerController from "../controllers/partner.controller";
-import {Router} from "express";
+import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserRole, UserSpecial, UserUsers} from "../dtos/user.dto";
 
 export default class PartnerRoute extends BaseRoute {
     static controller = PartnerController;
     static route = '/partner';
+
+    static override getOneCondition(req: Request) {
+        const args = super.getOneCondition(req);
+        if (req.user?.role === UserRole.partner && (req.method !== 'GET' || req.params.id === 'me'))
+            args.where[this.controller.pk] = req.user!.id;
+        return args;
+    }
 
     static setRoutes(router: Router) {
         /**

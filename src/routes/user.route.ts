@@ -1,9 +1,8 @@
 import BaseRoute from './base';
 import UserController from "../controllers/user.controller";
-import {Router} from "express";
+import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
-import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
-import {Request} from "express";
+import {UserRole} from "../dtos/user.dto";
 
 export default class UserRoute extends BaseRoute {
     static controller = UserController;
@@ -11,7 +10,8 @@ export default class UserRoute extends BaseRoute {
 
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
-        if (req.user?.role === UserRole.user) args.where[this.controller.pk] = req.user!.id;
+        if (req.user?.role === UserRole.user && (req.method !== 'GET' || req.params.id === 'me'))
+            args.where[this.controller.pk] = req.user!.id;
         return args;
     }
 
@@ -114,7 +114,7 @@ export default class UserRoute extends BaseRoute {
          *       404:
          *         description: User not found
          */
-        router.route(`${this.route}/:id`).put(auth(UserUsers), this.update.bind(this));
+        router.route(`${this.route}/:id`).put(auth([UserRole.user]), this.update.bind(this));
         /**
          * @openapi
          * /user/{id}:
@@ -140,6 +140,6 @@ export default class UserRoute extends BaseRoute {
          *       404:
          *         description: User not found
          */
-        router.route(`${this.route}/:id`).delete(auth(UserAll), this.remove.bind(this));
+        router.route(`${this.route}/:id`).delete(auth([UserRole.user, UserRole.admin]), this.remove.bind(this));
     }
 }
