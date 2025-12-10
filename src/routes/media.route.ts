@@ -8,7 +8,9 @@ export default class MediaRoute extends BaseRoute {
     static controller = MediaController;
     static route = '/media';
 
-
+    // TODO: save file on server, {ID}.jpg
+    // TODO: convert formats to jpg
+    // TODO: send jpg
 
     static setRoutes(router: Router) {
         /**
