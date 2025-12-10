@@ -1,17 +1,30 @@
 import BaseRoute from './base';
 import CommentController from "../controllers/comment.controller";
-import {Router} from "express";
+import {Router, Request} from "express";
 import {auth} from "../middlewares/auth.middleware";
-import {UserAll, UserUsers} from "../dtos/user.dto";
+import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
 
 export default class CommentRoute extends BaseRoute {
     static controller = CommentController;
     static route = '/comment';
 
+    static override parseGetAll(req: Request) {
+        const args = super.parseGetAll(req);
+        args.where = {content: {id: parseInt(req.params.content)}};
+        return args;
+    }
+
+    static override getOneCondition(req: Request) {
+        const args = super.getOneCondition(req);
+        if (req.user?.role === UserRole.admin) return args;
+        if (req.method !== 'GET') args.where = {author: {id: req.user!.id}};
+        return args;
+    }
+
     static setRoutes(router: Router) {
         /**
          * @openapi
-         * /comments:
+         * /comments/{content}:
          *   get:
          *     summary: Get all comments
          *     tags: [Comment]
@@ -22,6 +35,12 @@ export default class CommentRoute extends BaseRoute {
          *       - $ref: '#/components/parameters/limit'
          *       - $ref: '#/components/parameters/sort'
          *       - $ref: '#/components/parameters/order'
+         *       - in: path
+         *         name: content
+         *         schema:
+         *           type: integer
+         *         description: id of the content
+         *         required: true
          *     responses:
          *       200:
          *         description: List of comments

@@ -8,6 +8,8 @@ export default class MediaRoute extends BaseRoute {
     static controller = MediaController;
     static route = '/media';
 
+
+
     static setRoutes(router: Router) {
         /**
          * @openapi

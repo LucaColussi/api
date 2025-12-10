@@ -1,12 +1,25 @@
 import BaseRoute from './base';
 import PostController from "../controllers/post.controller";
-import {Router} from "express";
+import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
-import {UserAll, UserUsers} from "../dtos/user.dto";
+import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
 
 export default class PostRoute extends BaseRoute {
     static controller = PostController;
     static route = '/post';
+
+    static override parseGetAll(req: Request) {
+        const args = super.parseGetAll(req);
+        if (req.query.user) args.where = {author: {id: parseInt(req.query.user as string)}};
+        return args;
+    }
+
+    static override getOneCondition(req: Request) {
+        const args = super.getOneCondition(req);
+        if (req.user?.role === UserRole.admin) return args;
+        if (req.method !== 'GET') args.where = {author: {id: req.user!.id}};
+        return args;
+    }
 
     static setRoutes(router: Router) {
         /**
@@ -22,6 +35,11 @@ export default class PostRoute extends BaseRoute {
          *       - $ref: '#/components/parameters/limit'
          *       - $ref: '#/components/parameters/sort'
          *       - $ref: '#/components/parameters/order'
+         *       - name: user
+         *         in: path
+         *         schema:
+         *           type: integer
+         *         description: Select only post of the specified user
          *     responses:
          *       200:
          *         description: List of posts

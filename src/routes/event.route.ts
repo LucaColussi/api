@@ -1,12 +1,25 @@
 import BaseRoute from './base';
 import EventController from "../controllers/event.controller";
-import {Router} from "express";
+import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
-import {UserAll, UserRole, UserSpecial} from "../dtos/user.dto";
+import {UserRole, UserSpecial} from "../dtos/user.dto";
 
 export default class EventRoute extends BaseRoute {
     static controller = EventController;
     static route = '/event';
+
+    static override parseGetAll(req: Request) {
+        const args = super.parseGetAll(req);
+        if (req.query.partner) args.where = {author: {id: parseInt(req.query.partner as string)}};
+        return args;
+    }
+
+    static override getOneCondition(req: Request) {
+        const args = super.getOneCondition(req);
+        if (req.user?.role === UserRole.admin) return args;
+        if (req.method !== 'GET') args.where = {author: {id: req.user!.id}};
+        return args;
+    }
 
     static setRoutes(router: Router) {
         /**
@@ -22,6 +35,11 @@ export default class EventRoute extends BaseRoute {
          *       - $ref: '#/components/parameters/limit'
          *       - $ref: '#/components/parameters/sort'
          *       - $ref: '#/components/parameters/order'
+         *       - name: partner
+         *         in: query
+         *         schema:
+         *           type: integer
+         *         description: Select only post of the specified partner
          *     responses:
          *       200:
          *         description: List of events
