@@ -1,4 +1,5 @@
 import express from 'express';
+import path from 'path';
 import {connectDB, disconnectDB} from './config/db';
 import {setRoutes} from './routes';
 import cors from 'cors';
@@ -51,6 +52,10 @@ async function initApp(): Promise<void> {
         }));
 
         app.use(express.json({limit: '1mb'}));
+        
+        // Serve static files from uploads directory
+        app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
+        
         app.use(logMiddleware);
         app.use(tryAuth);
 

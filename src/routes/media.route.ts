@@ -1,62 +1,49 @@
 import BaseRoute from './base';
 import MediaController from "../controllers/media.controller";
 import fileUpload from 'express-fileupload';
-import sharp from 'sharp';
-import fs from 'fs';
-import {Router} from "express";
+import {Router, Request, Response} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserUsers} from "../dtos/user.dto";
+import {HttpStatusCode} from "../utils/httpStatusCode";
+import Media from "../entities/media.entity";
 
 export default class MediaRoute extends BaseRoute {
     static controller = MediaController;
     static route = '/media';
 
-    //static override getOneCondition(req: Request): { [where: string]: any } {
-    //    return {where: {[this.controller.pk]: req.params.id}};
-    //}
-
-    // TODO: save file on server, {ID}.jpg
-    // TODO: convert formats to jpg
-    // TODO: send jpg
-
-    private async function convertToJpg(data) {
-        return sharp(data).jpeg({ mozjpeg: true })
-                          .toBuffer()
-                          .then(data => { return data; })
-                          .catch(err => { return null; });
-    }
-
-    async function saveImage(data, path) {
-        return fs.writeFile(__dirname + '/images/' + path + '.jpg', data, function (err) {
-            return Boolean(err);
-        });
-    }
-
-    static override async insertGuard(req: Request): Promise<object> {
-        if (!req.files || (!req.files.file && !req.files.image))
-            return null;
-
-        const file = req.files.file || req.files.image;
-
-        let type = file.name.split('.');
-        type = type[type.length - 1].toLowerCase();
-
-        let data = file.data;
-
-        switch (type) {
-            case 'jpg':
-            case 'jpeg':
-                break;
-            case 'png':
-                data = await convertToJpg(data);
-                break;
-            default:
-                return null;
-        }
-
-        await saveImage(data, user.id);
+    static override async insertGuard(req: Request) {
+        if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
 
         return req.body;
+    }
+
+    static override async insert(req: Request, res: Response) {
+        try {
+            const data = await this.insertGuard(req);
+            if (!data) return res.sendStatus(HttpStatusCode.BadRequest);
+
+            const file = req.files?.file || req.files?.image || req.files?.video;
+            if (!file) return res.sendStatus(HttpStatusCode.BadRequest);
+
+            const uploadedFile = file as fileUpload.UploadedFile;
+            
+            // Validate file type
+            if (!MediaController.isImage(uploadedFile) && !MediaController.isVideo(uploadedFile)) {
+                return res.status(HttpStatusCode.BadRequest).json({ error: 'Unsupported file type' });
+            }
+
+            const result: Media = await this.controller.insert(data);
+            if (!result) return res.sendStatus(HttpStatusCode.Conflict);
+            
+            // Save the media file and update the path
+            const savedPath = await MediaController.saveMedia(uploadedFile, result.id);
+            result.path = savedPath;
+            await this.controller.update({ where: { id: result.id } }, { path: savedPath });
+            
+            return res.status(HttpStatusCode.Created).json(result);
+        } catch (err) {
+            return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});
+        }
     }
 
     static setRoutes(router: Router) {
