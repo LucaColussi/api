@@ -6,6 +6,8 @@ import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserUsers} from "../dtos/user.dto";
 import {HttpStatusCode} from "../utils/httpStatusCode";
 import Media from "../entities/media.entity";
+import path from "path";
+import fs from "fs/promises";
 
 export default class MediaRoute extends BaseRoute {
     static controller = MediaController;
@@ -13,8 +15,77 @@ export default class MediaRoute extends BaseRoute {
 
     static override async insertGuard(req: Request) {
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
-
         return req.body;
+    }
+
+    /**
+     * Get all media for a specific content
+     */
+    static override async getAll(req: Request, res: Response) {
+        try {
+            const contentId = req.params.content;
+            const args = this.parseGetAll(req);
+            
+            if (contentId) {
+                args.where = { content: { id: parseInt(contentId) } };
+            }
+            args.relations = ['content'];
+            
+            const [data, total] = await this.controller.getAll(args);
+            res.header('Total-Items', total.toString());
+            return res.status(HttpStatusCode.OK).json(data);
+        } catch (err) {
+            return res.status(HttpStatusCode.BadRequest).json({ error: (err as Error).message });
+        }
+    }
+
+    /**
+     * Get a single media file by ID - returns the actual file
+     */
+    static override async getOne(req: Request, res: Response) {
+        try {
+            const media = await this.controller.getOne(this.getOneCondition(req));
+            if (!media) return res.sendStatus(HttpStatusCode.NotFound);
+
+            // Check if client wants JSON metadata or the actual file
+            const acceptHeader = req.headers.accept || '';
+            if (acceptHeader.includes('application/json')) {
+                return res.status(HttpStatusCode.OK).json(media);
+            }
+
+            // Return the actual file
+            const filePath = path.join(MediaController.UPLOAD_DIR, media.id);
+            
+            try {
+                await fs.access(filePath);
+            } catch {
+                return res.sendStatus(HttpStatusCode.NotFound);
+            }
+
+            // Determine content type based on file extension
+            const ext = path.extname(filePath).toLowerCase();
+            const mimeTypes: Record<string, string> = {
+                '.jpg': 'image/jpeg',
+                '.jpeg': 'image/jpeg',
+                '.png': 'image/png',
+                '.gif': 'image/gif',
+                '.webp': 'image/webp',
+                '.mp4': 'video/mp4',
+                '.webm': 'video/webm',
+                '.ogg': 'video/ogg',
+                '.mov': 'video/quicktime',
+                '.avi': 'video/x-msvideo',
+                '.mkv': 'video/x-matroska'
+            };
+
+            const contentType = mimeTypes[ext] || 'application/octet-stream';
+            res.setHeader('Content-Type', contentType);
+            
+            const fileBuffer = await fs.readFile(filePath);
+            return res.send(fileBuffer);
+        } catch (err) {
+            return res.status(HttpStatusCode.BadRequest).json({ error: (err as Error).message });
+        }
     }
 
     static override async insert(req: Request, res: Response) {
@@ -32,14 +103,11 @@ export default class MediaRoute extends BaseRoute {
                 return res.status(HttpStatusCode.BadRequest).json({ error: 'Unsupported file type' });
             }
 
-            const result: Media = await this.controller.insert(data);
+            const result: Media = await this.controller.insert({type: uploadedFile.mimetype});
             if (!result) return res.sendStatus(HttpStatusCode.Conflict);
             
-            // Save the media file and update the path
-            const savedPath = await MediaController.saveMedia(uploadedFile, result.id);
-            result.path = savedPath;
-            await this.controller.update({ where: { id: result.id } }, { path: savedPath });
-            
+            await MediaController.saveMedia(uploadedFile, result.id);
+
             return res.status(HttpStatusCode.Created).json(result);
         } catch (err) {
             return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});
@@ -49,7 +117,7 @@ export default class MediaRoute extends BaseRoute {
     static setRoutes(router: Router) {
         /**
          * @openapi
-         * /medias:
+         * /medias/{content}:
          *   get:
          *     summary: Get all media
          *     tags: [Media]
@@ -60,6 +128,12 @@ export default class MediaRoute extends BaseRoute {
          *       - $ref: '#/components/parameters/limit'
          *       - $ref: '#/components/parameters/sort'
          *       - $ref: '#/components/parameters/order'
+         *       - in: path
+         *         name: content
+         *         schema:
+         *           type: string
+         *         required: true
+         *         description: Get all medias of a given content
          *     responses:
          *       200:
          *         description: List of media
@@ -81,6 +155,7 @@ export default class MediaRoute extends BaseRoute {
          *               type: integer
          *             description: Total number of media
          */
+        router.route(`${this.route}s/:content`).get(auth(UserAll), this.getAll.bind(this));
         router.route(`${this.route}s`).get(auth(UserAll), this.getAll.bind(this));
         /**
          * @openapi

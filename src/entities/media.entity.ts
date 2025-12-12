@@ -28,8 +28,8 @@ export default abstract class Media {
     @PrimaryGeneratedColumn()
     id: number
 
-    @Column({length: 500})
-    path: string
+    @Column({length: 16})
+    type: string
 
     @ManyToOne(() => LocalizedContent, event => event.media)
     content: LocalizedContent
