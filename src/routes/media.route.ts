@@ -1,5 +1,8 @@
 import BaseRoute from './base';
 import MediaController from "../controllers/media.controller";
+import fileUpload from 'express-fileupload';
+import sharp from 'sharp';
+import fs from 'fs';
 import {Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserUsers} from "../dtos/user.dto";
@@ -8,9 +11,53 @@ export default class MediaRoute extends BaseRoute {
     static controller = MediaController;
     static route = '/media';
 
+    //static override getOneCondition(req: Request): { [where: string]: any } {
+    //    return {where: {[this.controller.pk]: req.params.id}};
+    //}
+
     // TODO: save file on server, {ID}.jpg
     // TODO: convert formats to jpg
     // TODO: send jpg
+
+    private async function convertToJpg(data) {
+        return sharp(data).jpeg({ mozjpeg: true })
+                          .toBuffer()
+                          .then(data => { return data; })
+                          .catch(err => { return null; });
+    }
+
+    async function saveImage(data, path) {
+        return fs.writeFile(__dirname + '/images/' + path + '.jpg', data, function (err) {
+            return Boolean(err);
+        });
+    }
+
+    static override async insertGuard(req: Request): Promise<object> {
+        if (!req.files || (!req.files.file && !req.files.image))
+            return null;
+
+        const file = req.files.file || req.files.image;
+
+        let type = file.name.split('.');
+        type = type[type.length - 1].toLowerCase();
+
+        let data = file.data;
+
+        switch (type) {
+            case 'jpg':
+            case 'jpeg':
+                break;
+            case 'png':
+                data = await convertToJpg(data);
+                break;
+            default:
+                return null;
+        }
+
+        await saveImage(data, user.id);
+
+        return req.body;
+    }
 
     static setRoutes(router: Router) {
         /**
