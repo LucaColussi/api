@@ -65,7 +65,14 @@ export default class UserRoute extends BaseRoute {
          *         schema:
          *           type: integer
          *         required: true
-         *         description: User ID
+         *         description: User ID or 'me' for the current user
+         *         examples:
+         *           me:
+         *             value: me
+         *             summary: Get current authenticated user
+         *           id:
+         *             value: 1
+         *             summary: Get user by ID
          *     responses:
          *       200:
          *         description: User data
