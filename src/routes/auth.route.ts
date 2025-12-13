@@ -124,7 +124,7 @@ export default class AuthRoute {
         router.route('/register').post(this.register.bind(this));
         /**
          * @openapi
-         * /register:
+         * /partner/register:
          *   post:
          *     summary: Register a new partner
          *     tags: [Auth]
