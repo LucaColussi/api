@@ -25,7 +25,7 @@ export enum EventCategoryType {
  *         - description
  *         - latitude
  *         - longitude
- *         - category
+ *         - event_type
  *         - max_participants
  *         - start_date
  *         - end_date
@@ -48,7 +48,7 @@ export enum EventCategoryType {
  *           format: float
  *           example: 9.1900
  *           description: Event location longitude
- *         category:
+ *         event_type:
  *           $ref: '#/components/schemas/EventCategoryType'
  *         votes:
  *           type: array
@@ -91,7 +91,7 @@ export default class Event extends LocalizedContent {
         enum: EventCategoryType,
         default: EventCategoryType.CLEANING,
     })
-    category: EventCategoryType;
+    event_type: EventCategoryType;
 
     @ManyToMany(() => UserClass)
     @JoinTable({name: 'event_votes'})
