@@ -11,6 +11,7 @@ import {
     TableInheritance
 } from 'typeorm';
 import bcrypt from "bcrypt";
+import {UserRole} from "../dtos/user.dto";
 
 /**
  * @openapi
@@ -53,10 +54,13 @@ import bcrypt from "bcrypt";
  *           User: '#/components/schemas/User'
  */
 @Entity()
-@TableInheritance({column: {type: "varchar", name: "role"}})
+@TableInheritance({column: 'role'})
 export default class UserClass {
     @PrimaryGeneratedColumn()
     id: number;
+
+    @Column({ type: 'enum', enum: UserRole })
+    role: UserRole;
 
     @Index()
     @Column({unique: true})
@@ -120,7 +124,7 @@ export default class UserClass {
  *           format: date-time
  *           description: Creation timestamp
  */
-@ChildEntity()
+@ChildEntity(UserRole.admin)
 export class Admin extends UserClass {}
 
 /**
@@ -161,7 +165,7 @@ export class Admin extends UserClass {}
  *           format: date-time
  *           description: Creation timestamp
  */
-@ChildEntity()
+@ChildEntity(UserRole.partner)
 export class Partner extends UserClass {
     @Index()
     @Column({unique: true})
@@ -211,7 +215,7 @@ export class Partner extends UserClass {
  *           description: Creation timestamp
  */
 // TODO: check if name user gives any problems with postgres
-@ChildEntity()
+@ChildEntity(UserRole.user)
 export class User extends UserClass {
     @Index()
     @Column({unique: true})
