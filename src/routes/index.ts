@@ -9,9 +9,13 @@ import PartnerRoute from "./partner.route";
 import PostRoute from "./post.route";
 import ReportRoute from "./report.route";
 import UserRoute from "./user.route";
+import UserClassRoute from "./userClass.route";
 
 export const setRoutes = (app: Application) => {
     const router = Router();
+
+    AuthRoute.setRoutes(router);
+
     AdminRoute.setRoutes(router);
     CommentRoute.setRoutes(router);
     EventRoute.setRoutes(router);
@@ -20,12 +24,11 @@ export const setRoutes = (app: Application) => {
     PostRoute.setRoutes(router);
     ReportRoute.setRoutes(router);
     UserRoute.setRoutes(router);
-
-    AuthRoute.setRoutes(router);
+    UserClassRoute.setRoutes(router);
 
     router.route('/').get((req: Request, res: Response) => res.status(HttpStatusCode.OK).json({
         api_version: "1.0",
-        endpoints: []
+        endpoints: ['test']
     }));
 
     app.use('/api', router);

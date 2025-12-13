@@ -2,6 +2,7 @@ export enum UserRole {
     admin = 'admin',
     partner = 'partner',
     user = 'user',
+    anonymous = 'anonymous'
 }
 
 export interface UserData {
