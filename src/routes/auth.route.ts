@@ -2,8 +2,9 @@ import {Request, Response, Router} from "express";
 import {HttpStatusCode} from "../utils/httpStatusCode";
 import {getUser} from "../utils/user.util";
 import {signUser} from "../utils/jwt.util";
-import {User} from "../entities/user.entity";
+import {Partner, User} from "../entities/user.entity";
 import UserController from "../controllers/user.controller";
+import PartnerController from "../controllers/partner.controller";
 
 export default class AuthRoute {
     static async login(req: Request, res: Response) {
@@ -32,6 +33,23 @@ export default class AuthRoute {
         if (user) return res.status(HttpStatusCode.Conflict).json({error: 'email already in use'});
 
         return UserController.insert(userObj)
+            .then(() => {
+                return this.login(req, res);
+            })
+            .catch((err: Error) => {
+                return res.status(HttpStatusCode.BadRequest).json({error: err.message});
+            });
+    }
+
+    static async registerPartner(req: Request, res: Response) {
+        const userObj = Object.assign(new Partner(), req.body);
+        if (!userObj.name || !userObj.email || !userObj.password)
+            return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
+
+        const {user} = await getUser(userObj.email);
+        if (user) return res.status(HttpStatusCode.Conflict).json({error: 'email already in use'});
+
+        return PartnerController.insert(userObj)
             .then(() => {
                 return this.login(req, res);
             })
@@ -104,5 +122,33 @@ export default class AuthRoute {
          *         description: Email already in use
          */
         router.route('/register').post(this.register.bind(this));
+        /**
+         * @openapi
+         * /register:
+         *   post:
+         *     summary: Register a new partner
+         *     tags: [Auth]
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             $ref: '#/components/schemas/Partner'
+         *     responses:
+         *       200:
+         *         description: Registration successful, returns JWT token
+         *         content:
+         *           application/json:
+         *             schema:
+         *               type: object
+         *               properties:
+         *                 token:
+         *                   type: string
+         *       400:
+         *         description: Missing or invalid data
+         *       409:
+         *         description: Email already in use
+         */
+        router.route('/partner/register').post(this.register.bind(this));
     }
 }
