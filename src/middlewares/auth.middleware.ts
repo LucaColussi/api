@@ -14,7 +14,7 @@ declare global {
 export const tryAuth = (req: Request, res: Response, next: NextFunction): any => {
     try {
         const token = req.header('Authorization')?.split(' ')[1];
-        if (token) req.user = verifyUser(token);
+        if (token) req.user = verifyUser(token) as UserData;
     } catch (e) {}
     next();
 }

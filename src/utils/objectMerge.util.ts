@@ -22,3 +22,17 @@ export function merge(obj1: any, obj2: any) {
         }
     }
 }
+
+export function getObj(data: {[k: string]: any}, type: object) {
+
+    const obj: {[k: string]: any} = {};
+    console.log('data:', data, 'type:', type);
+    // @ts-ignore
+    for (const key of type) {
+        // @ts-ignore
+        console.log(`type[${key}]: ${type[key]}`);
+        console.log(`data[${key}]: ${data[key]}`);
+        obj[key] = data[key];
+    }
+    return obj;
+}

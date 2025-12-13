@@ -1,12 +1,12 @@
 import jwt from 'jsonwebtoken';
-import {UserData} from "../dtos/user.dto";
+import UserClass from "../entities/user.entity";
 
 const secretKey = process.env.JWT_SECRET || "super-secret";
 
 export function verifyUser(token: string) {
-    return jwt.verify(token, secretKey) as UserData;
+    return jwt.verify(token, secretKey) as UserClass;
 }
 
-export function signUser(payload: UserData) {
+export function signUser(payload: object) {
     return jwt.sign(payload, secretKey, {expiresIn: '1 day'});
 }
