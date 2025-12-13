@@ -2,9 +2,10 @@ import {Request, Response, Router} from "express";
 import {HttpStatusCode} from "../utils/httpStatusCode";
 import {getUser} from "../utils/user.util";
 import {signUser} from "../utils/jwt.util";
-import {Partner, User} from "../entities/user.entity";
+import UserClass, {Partner, User} from "../entities/user.entity";
 import UserController from "../controllers/user.controller";
 import PartnerController from "../controllers/partner.controller";
+import UserClassController from "../controllers/userClass.controller";
 
 export default class AuthRoute {
     static async login(req: Request, res: Response) {
@@ -13,14 +14,16 @@ export default class AuthRoute {
             return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
 
         const email = (req.body['email'] as string).toLowerCase();
-        const {user, role} = await getUser(email);
+        const user = await getUser(email);
 
         if (!user) return res.status(HttpStatusCode.Unauthorized).json({error: 'no user found'});
 
-        const result = await user.checkPassword(req.body['password'] as string);
+        const result: boolean = await user.checkPassword(req.body['password'] as string);
         if (!result) return res.status(HttpStatusCode.Unauthorized).json({error: 'invalid password'});
 
-        const token = signUser({id: user.id, username: user.username, email: user.email, role: role!});
+        const userData: UserClass = await UserClassController.getOne({where: {email: user.email, id: user.id}});
+
+        const token = signUser(JSON.parse(JSON.stringify(userData)));
         return res.status(HttpStatusCode.OK).json({token});
     }
 
@@ -29,7 +32,7 @@ export default class AuthRoute {
         if (!userObj.username || !userObj.email || !userObj.password)
             return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
 
-        const {user} = await getUser(userObj.email);
+        const user = await getUser(userObj.email);
         if (user) return res.status(HttpStatusCode.Conflict).json({error: 'email already in use'});
 
         return UserController.insert(userObj)
@@ -46,7 +49,7 @@ export default class AuthRoute {
         if (!userObj.name || !userObj.email || !userObj.password)
             return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
 
-        const {user} = await getUser(userObj.email);
+        const user = await getUser(userObj.email);
         if (user) return res.status(HttpStatusCode.Conflict).json({error: 'email already in use'});
 
         return PartnerController.insert(userObj)
@@ -124,7 +127,7 @@ export default class AuthRoute {
         router.route('/register').post(this.register.bind(this));
         /**
          * @openapi
-         * /register:
+         * /partner/register:
          *   post:
          *     summary: Register a new partner
          *     tags: [Auth]

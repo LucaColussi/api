@@ -2,7 +2,7 @@ import BaseRoute from './base';
 import PartnerController from "../controllers/partner.controller";
 import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
-import {UserAll, UserRole, UserSpecial, UserUsers} from "../dtos/user.dto";
+import {UserRole, UserSpecial} from "../dtos/user.dto";
 
 export default class PartnerRoute extends BaseRoute {
     static controller = PartnerController;
