@@ -149,6 +149,6 @@ export default class AuthRoute {
          *       409:
          *         description: Email already in use
          */
-        router.route('/partner/register').post(this.register.bind(this));
+        router.route('/partner/register').post(this.registerPartner.bind(this));
     }
 }
