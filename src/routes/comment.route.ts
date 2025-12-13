@@ -3,6 +3,7 @@ import CommentController from "../controllers/comment.controller";
 import {Router, Request} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
+import Comment from "../entities/comment.entity";
 
 export default class CommentRoute extends BaseRoute {
     static controller = CommentController;
@@ -19,6 +20,12 @@ export default class CommentRoute extends BaseRoute {
         if (req.user?.role === UserRole.admin) return args;
         if (req.method !== 'GET') args.where = {author: {id: req.user!.id}};
         return args;
+    }
+
+    static override insertGuard(req: Request) {
+        const data = Object.assign(new Comment(), req.body);
+        data.author = req.user!.id;
+        return data;
     }
 
     static setRoutes(router: Router) {

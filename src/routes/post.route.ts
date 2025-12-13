@@ -3,6 +3,7 @@ import PostController from "../controllers/post.controller";
 import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
+import Post from "../entities/post.entity";
 
 export default class PostRoute extends BaseRoute {
     static controller = PostController;
@@ -19,6 +20,12 @@ export default class PostRoute extends BaseRoute {
         if (req.user?.role === UserRole.admin) return args;
         if (req.method !== 'GET') args.where = {author: {id: req.user!.id}};
         return args;
+    }
+
+    static override insertGuard(req: Request) {
+        const data = Object.assign(new Post(), req.body);
+        data.author = req.user!.id;
+        return data;
     }
 
     static setRoutes(router: Router) {
