@@ -6,6 +6,7 @@ export enum PostCategoryType {
     FLOOD = 'flood',
     FIRE = 'fire',
     EARTHQUAKE = 'earthquake',
+    EMERGENCY = 'emergency',
     OTHER = 'other',
 }
 
@@ -20,6 +21,7 @@ export enum PostCategoryType {
  *         - flood
  *         - fire
  *         - earthquake
+ *         - emergency
  *         - other
  *       description: Category type for posts
  *     Post:
