@@ -1,6 +1,6 @@
 import BaseRoute from './base';
 import UserController from "../controllers/user.controller";
-import {Request, Router} from "express";
+import {NextFunction, Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserRole} from "../dtos/user.dto";
 
@@ -8,8 +8,15 @@ export default class UserRoute extends BaseRoute {
     static controller = UserController;
     static route = '/user';
 
+    static override parseGetAll(req: Request) {
+        const args = super.parseGetAll(req);
+        if (req.user?.role === UserRole.admin) args.withDeleted = true;
+        return args;
+    }
+
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
+        if (req.user?.role === UserRole.admin) args.withDeleted = true;
         if (req.user?.role === UserRole.user && (req.method !== 'GET' || req.params.id === 'me'))
             args.where[this.controller.pk] = req.user!.id;
         return args;
