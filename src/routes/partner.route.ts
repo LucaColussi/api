@@ -8,8 +8,15 @@ export default class PartnerRoute extends BaseRoute {
     static controller = PartnerController;
     static route = '/partner';
 
+    static override parseGetAll(req: Request) {
+        const args = super.parseGetAll(req);
+        if (req.user?.role === UserRole.admin) args.withDeleted = true;
+        return args;
+    }
+
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
+        if (req.user?.role === UserRole.admin) args.withDeleted = true;
         if (req.user?.role === UserRole.partner && (req.method !== 'GET' || req.params.id === 'me'))
             args.where[this.controller.pk] = req.user!.id;
         return args;
