@@ -1,6 +1,6 @@
 import BaseRoute from './base';
 import UserController from "../controllers/user.controller";
-import {NextFunction, Request, Router} from "express";
+import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserRole} from "../dtos/user.dto";
 
