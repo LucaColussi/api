@@ -6,6 +6,8 @@ export enum PostCategoryType {
     FLOOD = 'flood',
     FIRE = 'fire',
     EARTHQUAKE = 'earthquake',
+    POLLUTION = 'pollution',
+    STORM = 'storm',
     EMERGENCY = 'emergency',
     OTHER = 'other',
 }
