@@ -26,6 +26,7 @@ export default abstract class BaseRoute {
         if (order !== 'DESC') order = 'ASC';
         if (sort) args.order = {[sort]: order};
         else args.order = {[this.controller.pk]: order};
+        args.loadRelationIds = true;
         return args;
     }
 
