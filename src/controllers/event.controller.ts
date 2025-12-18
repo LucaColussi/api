@@ -1,11 +1,6 @@
 import Event from '../entities/event.entity'
-import BaseController from './base';
-import {FindOneOptions} from "typeorm/find-options/FindOneOptions";
+import ContentController from "./content.controller";
 
-export default class EventController extends BaseController {
+export default class EventController extends ContentController {
     static entity: any = Event;
-
-    static override async remove(args: FindOneOptions) {
-        return super.softRemove(args);
-    }
 }

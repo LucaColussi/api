@@ -67,6 +67,10 @@ export default class Content {
     @JoinTable({name: 'votes'})
     votes: UserClass[];
 
+    votes_count: number;
+
+    has_voted: boolean;
+
     @DeleteDateColumn()
     deleted_at: Date;
 
