@@ -7,8 +7,8 @@ const options: swaggerJsdoc.Options = {
         openapi: '3.1.0',
         info: {
             title: 'API Documentation',
-            version: '2.5.7',
-            description: 'API documentation for Flight Management',
+            version: '1.0.7',
+            description: 'API documentation for GreenLink',
         },
         servers: [
             {

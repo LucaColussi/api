@@ -1,11 +1,6 @@
 import Post from '../entities/post.entity'
-import BaseController from './base';
-import {FindOneOptions} from "typeorm/find-options/FindOneOptions";
+import ContentController from "./content.controller";
 
-export default class PostController extends BaseController {
+export default class PostController extends ContentController {
     static entity: any = Post;
-
-    static override async remove(args: FindOneOptions) {
-        return super.softRemove(args);
-    }
 }

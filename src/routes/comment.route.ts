@@ -1,11 +1,11 @@
-import BaseRoute from './base';
+import ContentRoute from './content.route';
 import CommentController from "../controllers/comment.controller";
 import {Router, Request} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
 import Comment from "../entities/comment.entity";
 
-export default class CommentRoute extends BaseRoute {
+export default class CommentRoute extends ContentRoute {
     static controller = CommentController;
     static route = '/comment';
 
@@ -189,5 +189,57 @@ export default class CommentRoute extends BaseRoute {
          *         description: Comment not found
          */
         router.route(`${this.route}/:id`).delete(auth(UserAll), this.remove.bind(this));
+        /**
+         * @openapi
+         * /comment/{id}/vote:
+         *   post:
+         *     summary: Add the vote to the comment
+         *     tags: [Comment]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Comment ID
+         *     responses:
+         *       200:
+         *         description: Vote added successfully
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Not found
+         */
+        router.route(`${this.route}/:id/vote`).post(auth(UserUsers), this.setVote.bind(this));
+        /**
+         * @openapi
+         * /comment/{id}/vote:
+         *   delete:
+         *     summary: Remove the vote from the comment
+         *     tags: [Comment]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Comment ID
+         *     responses:
+         *       200:
+         *         description: Vote removed successfully
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Not found
+         */
+        router.route(`${this.route}/:id/vote`).delete(auth(UserUsers), this.setVote.bind(this));
     }
 }

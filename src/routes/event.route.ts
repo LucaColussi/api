@@ -1,11 +1,11 @@
-import BaseRoute from './base';
+import ContentRoute from './content.route';
 import EventController from "../controllers/event.controller";
 import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
-import {UserRole, UserSpecial} from "../dtos/user.dto";
+import {UserRole, UserSpecial, UserUsers} from "../dtos/user.dto";
 import Event from "../entities/event.entity";
 
-export default class EventRoute extends BaseRoute {
+export default class EventRoute extends ContentRoute {
     static controller = EventController;
     static route = '/event';
 
@@ -188,5 +188,57 @@ export default class EventRoute extends BaseRoute {
          *         description: Event not found
          */
         router.route(`${this.route}/:id`).delete(auth(UserSpecial), this.remove.bind(this));
+        /**
+         * @openapi
+         * /event/{id}/vote:
+         *   post:
+         *     summary: Add the vote to the event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     responses:
+         *       200:
+         *         description: Vote added successfully
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Not found
+         */
+        router.route(`${this.route}/:id/vote`).post(auth(UserUsers), this.setVote.bind(this));
+        /**
+         * @openapi
+         * /event/{id}/vote:
+         *   delete:
+         *     summary: Remove the vote from the event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     responses:
+         *       200:
+         *         description: Vote removed successfully
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Not found
+         */
+        router.route(`${this.route}/:id/vote`).delete(auth(UserUsers), this.setVote.bind(this));
     }
 }

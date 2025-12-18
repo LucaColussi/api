@@ -5,6 +5,8 @@ import UserClass from "./user.entity";
 export enum EventCategoryType {
     LEARNING = 'learning',
     CLEANING = 'cleaning',
+    PLANTING = 'planting',
+    EMERGENCY = 'emergency',
     OTHER = 'other',
 }
 

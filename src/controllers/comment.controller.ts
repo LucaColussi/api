@@ -1,11 +1,6 @@
 import Comment from '../entities/comment.entity'
-import BaseController from './base';
-import {FindOneOptions} from "typeorm/find-options/FindOneOptions";
+import ContentController from "./content.controller";
 
-export default class CommentController extends BaseController {
+export default class CommentController extends ContentController {
     static entity: any = Comment;
-
-    static override async remove(args: FindOneOptions) {
-        return super.softRemove(args);
-    }
 }
