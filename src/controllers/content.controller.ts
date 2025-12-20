@@ -8,12 +8,8 @@ export default class ContentController extends BaseController {
         return super.softRemove(args);
     }
 
-    static async getAllContent(args: FindManyOptions, userID?: number): Promise<[Content[], number]> {
-        const alias = 'content';
-        let qb = this.qb(alias)
-            .loadRelationCountAndMap(`${alias}.votes_count`, `${alias}.votes`)
-            .loadAllRelationIds({relations: ['author']});
-
+    static getQuery(alias: string, args: FindOneOptions, userID?: number) {
+        let qb = this.qb(alias).loadRelationCountAndMap(`${alias}.votes_count`, `${alias}.votes`);
         if (userID) {
             qb = qb.loadRelationCountAndMap(
                 `${alias}.has_voted`,
@@ -22,42 +18,45 @@ export default class ContentController extends BaseController {
                 (subQb) => subQb.where({id: userID})
             );
         }
-        // if (args.relations) {
-        //     const relations = Array.isArray(args.relations) ? args.relations : Object.keys(args.relations);
-        //     relations.forEach(rel => qb = qb.leftJoinAndSelect(`${alias}.${rel}`, rel));
-        // }
-        if (args.order) qb = qb.orderBy(args.order as any);
+        if (args.relations) {
+            if (Array.isArray(args.relations)) {
+                args.relations.forEach(rel => qb = qb.leftJoinAndSelect(`${alias}.${rel}`, rel));
+            } else {
+                Object.entries(args.relations).forEach(([rel, fields]) => {
+                    qb = qb.leftJoin(`${alias}.${rel}`, rel);
+                    if (Array.isArray(fields)) {
+                        qb = qb.addSelect(fields.map(f => `${rel}.${f}`));
+                    } else {
+                        qb = qb.addSelect(rel);
+                    }
+                });
+            }
+        }
+        return qb;
+    }
+
+    static async getAllContent(args: FindManyOptions, userID?: number): Promise<[Content[], number]> {
+        const alias = 'content';
+        let qb = this.getQuery(alias, args, userID);
+
+        if (args.order) {
+            const aliasedOrder = Object.fromEntries(
+                Object.entries(args.order).map(([key, value]) => [`${alias}.${key}`, value])
+            );
+            qb = qb.orderBy(aliasedOrder as {});
+        }
         if (args.skip) qb = qb.skip(args.skip);
         if (args.take) qb = qb.take(args.take);
 
         const [results, count] = await qb.getManyAndCount();
-        results.forEach(item => item.has_voted = !!item.has_voted);
+        results.forEach(item => item.has_voted = Boolean(item.has_voted));
         return [results, count];
     }
 
     static async getOneContent(args: FindOneOptions, userID?: number): Promise<Content> {
-        const alias = 'content';
-        let qb = this.qb(alias)
-            .where(args.where!)
-            .loadRelationCountAndMap(`${alias}.votes_count`, `${alias}.votes`)
-            .loadAllRelationIds({relations: ['author']});
-
-        if (userID) {
-            qb = qb.loadRelationCountAndMap(
-                `${alias}.has_voted`,
-                `${alias}.votes`,
-                'vote',
-                (subQb) => subQb.where({id: userID})
-            );
-        }
-
-        // if (args.relations) {
-        //     const relations = Array.isArray(args.relations) ? args.relations : Object.keys(args.relations);
-        //     relations.forEach(rel => qb = qb.leftJoinAndSelect(`${alias}.${rel}`, rel));
-        // }
-
+        let qb = this.getQuery('content', args, userID).where(args.where!);
         const result = await qb.getOne();
-        if (result) result.has_voted = !!result.has_voted;
+        if (result) result.has_voted = Boolean(result.has_voted);
         return result;
     }
 

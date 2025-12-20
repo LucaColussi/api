@@ -6,6 +6,18 @@ import ContentController from "../controllers/content.controller";
 export default abstract class ContentRoute extends BaseRoute {
     static override controller = ContentController;
 
+    static override parseGetAll(req: Request) {
+        const args = super.parseGetAll(req);
+        args.relations = { author: ['id', 'role', 'username', 'name'] };
+        return args;
+    }
+
+    static override getOneCondition(req: Request) {
+        const args = super.getOneCondition(req);
+        if (req.method === 'GET') args.relations = { author: ['id', 'role', 'username', 'name'] };
+        return args;
+    }
+
     static override async getAll(req: Request, res: Response) {
         try {
             const [data, total] = await this.controller.getAllContent(this.parseGetAll(req), req.user?.id);
