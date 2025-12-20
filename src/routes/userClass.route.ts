@@ -14,7 +14,6 @@ export default class UserClassRoute extends BaseRoute {
 
     static override async getOne(req: Request, res: Response) {
         if (!req.user) return res.status(HttpStatusCode.OK).json({role: UserRole.anonymous});
-        // if (!req.user) return res.status(HttpStatusCode.OK).json({role: 'anonymous'});
         return super.getOne(req, res);
     }
 
