@@ -59,6 +59,14 @@ export enum PostCategoryType {
  *           items:
  *             $ref: '#/components/schemas/UserClass'
  *           description: Users who voted on this post
+ *         votes_count:
+ *           type: integer
+ *           example: 5
+ *           description: Number of votes for the post
+ *         has_voted:
+ *           type: boolean
+ *           example: true
+ *           description: Whether the current user has voted the post
  *         author:
  *           $ref: '#/components/schemas/UserClass'
  *         deleted_at:
