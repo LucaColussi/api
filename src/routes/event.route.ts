@@ -1,9 +1,10 @@
 import ContentRoute from './content.route';
 import EventController from "../controllers/event.controller";
-import {Request, Router} from "express";
+import {Request, Response, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserRole, UserSpecial, UserUsers} from "../dtos/user.dto";
 import Event from "../entities/event.entity";
+import { HttpStatusCode } from '../utils/httpStatusCode';
 
 export default class EventRoute extends ContentRoute {
     static controller = EventController;
@@ -26,6 +27,20 @@ export default class EventRoute extends ContentRoute {
         const data = Object.assign(new Event(), req.body);
         data.author = req.user!.id;
         return data;
+    }
+
+    static async setParticipation(req: Request, res: Response) {
+        try {
+            if (req.method === 'POST') {
+                await this.controller.insertParticipation(parseInt(req.params.id), req.user!.id);
+                return res.sendStatus(HttpStatusCode.OK);
+            } else if (req.method === 'DELETE') {
+                await this.controller.removeParticipation(parseInt(req.params.id), req.user!.id);
+                return res.sendStatus(HttpStatusCode.OK);
+            }
+        } catch (error) {
+            return res.sendStatus(HttpStatusCode.NotFound);
+        }
     }
 
     static setRoutes(router: Router) {
@@ -240,5 +255,57 @@ export default class EventRoute extends ContentRoute {
          *         description: Not found
          */
         router.route(`${this.route}/:id/vote`).delete(auth(UserUsers), this.setVote.bind(this));
+        /**
+         * @openapi
+         * /event/{id}/participation:
+         *   post:
+         *     summary: Register participation for the event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     responses:
+         *       200:
+         *         description: Participation registered successfully
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Not found
+         */
+        router.route(`${this.route}/:id/participation`).post(auth(UserUsers), this.setParticipation.bind(this));
+        /**
+         * @openapi
+         * /event/{id}/participation:
+         *   delete:
+         *     summary: Cancel participation for the event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     responses:
+         *       200:
+         *         description: Participation cancelled successfully
+         *       401:
+         *         description: Unauthorized
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       404:
+         *         description: Not found
+         */
+        router.route(`${this.route}/:id/participation`).delete(auth(UserUsers), this.setParticipation.bind(this)); 
     }
 }
