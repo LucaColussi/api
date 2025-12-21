@@ -8,13 +8,13 @@ export default abstract class ContentRoute extends BaseRoute {
 
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
-        args.relations = { author: ['id', 'role', 'username', 'name'] };
+        args.relations = { author: ['id', 'role', 'username'] };
         return args;
     }
 
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
-        if (req.method === 'GET') args.relations = { author: ['id', 'role', 'username', 'name'] };
+        if (req.method === 'GET') args.relations = { author: ['id', 'role', 'username'] };
         return args;
     }
 
