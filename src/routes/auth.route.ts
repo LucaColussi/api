@@ -46,7 +46,7 @@ export default class AuthRoute {
 
     static async registerPartner(req: Request, res: Response) {
         const userObj = Object.assign(new Partner(), req.body);
-        if (!userObj.name || !userObj.email || !userObj.password)
+        if (!userObj.username || !userObj.email || !userObj.password)
             return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
 
         const user = await getUser(userObj.email);

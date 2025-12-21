@@ -134,7 +134,7 @@ export class Admin extends UserClass {}
  *     Partner:
  *       type: object
  *       required:
- *         - name
+ *         - username
  *         - email
  *         - password
  *       properties:
@@ -142,7 +142,7 @@ export class Admin extends UserClass {}
  *           type: integer
  *           example: 1
  *           description: Auto-generated partner ID
- *         name:
+ *         username:
  *           type: string
  *           example: "Disaster Relief Org"
  *           description: Name of the partner organization
@@ -169,10 +169,10 @@ export class Admin extends UserClass {}
 export class Partner extends UserClass {
     @Index()
     @Column({unique: true})
-    name: string;
+    username: string;
 
     static editable() {
-        return super.editable().concat(['name']);
+        return super.editable().concat(['username']);
     }
 }
 
