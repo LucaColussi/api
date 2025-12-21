@@ -29,6 +29,14 @@ import LocalizedContent from "./localizedContent.entity";
  *           items:
  *             $ref: '#/components/schemas/UserClass'
  *           description: Users who voted on this comment
+ *         votes_count:
+ *           type: integer
+ *           example: 5
+ *           description: Number of votes of the comment
+ *         has_voted:
+ *           type: boolean
+ *           example: true
+ *           description: Whether the current user has voted the comment
  *         content:
  *           $ref: '#/components/schemas/LocalizedContent'
  *         deleted_at:
