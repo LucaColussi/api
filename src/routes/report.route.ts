@@ -1,8 +1,9 @@
 import BaseRoute from './base';
 import ReportController from "../controllers/report.controller";
-import {Router, Request} from "express";
+import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserRole, UserUsers} from "../dtos/user.dto";
+import Report from "../entities/report.entity";
 
 export default class ReportRoute extends BaseRoute {
     static controller = ReportController;
@@ -10,14 +11,20 @@ export default class ReportRoute extends BaseRoute {
 
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
-        args.relations = ['content'];
+        args.relations = ['content', 'author'];
         return args;
     }
 
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
-        args.relations = ['content'];
+        if (req.method === 'GET') args.relations = ['content', 'author'];
         return args;
+    }
+
+    static override insertGuard(req: Request) {
+        const data = Object.assign(new Report(), req.body);
+        data.author = req.user!.id;
+        return data;
     }
 
     static setRoutes(router: Router) {

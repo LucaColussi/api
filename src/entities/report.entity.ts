@@ -45,7 +45,7 @@ import Content from "./content.entity";
  *           description: Creation timestamp
  */
 @Entity()
-export default abstract class Report {
+export default class Report {
     @PrimaryGeneratedColumn()
     id: number
 
