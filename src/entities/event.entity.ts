@@ -96,12 +96,12 @@ export default class Event extends LocalizedContent {
     event_type: EventCategoryType;
 
     @ManyToMany(() => UserClass)
-    @JoinTable({name: 'event_votes'})
-    votes: UserClass[];
-
-    @ManyToMany(() => UserClass)
     @JoinTable({name: 'participants'})
     participants: UserClass[];
+
+    participants_count: number;
+
+    is_participate: boolean;
 
     @Column({type: 'int'})
     max_participants: number;
@@ -113,6 +113,6 @@ export default class Event extends LocalizedContent {
     end_date: Date;
 
     static editable() {
-        return super.editable().concat(['start_date', 'end_date', 'category', 'max_participants']);
+        return super.editable().concat(['start_date', 'end_date', 'event_type', 'max_participants']);
     }
 }
