@@ -74,14 +74,14 @@ export enum EventCategoryType {
  *           type: boolean
  *           example: false
  *           description: Whether the current user is participating
- *        votes_count:
- *          type: integer
- *          example: 5
- *          description: Number of votes for the event
- *        has_voted:
- *          type: boolean
- *          example: true
- *          description: Whether the current user has voted for the event
+ *         votes_count:
+ *           type: integer
+ *           example: 5
+ *           description: Number of votes for the event
+ *         has_voted:
+ *           type: boolean
+ *           example: true
+ *           description: Whether the current user has voted for the event
  *         start_date:
  *           type: string
  *           format: date-time
