@@ -17,8 +17,7 @@ export default class UserRoute extends BaseRoute {
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
         if (req.user?.role === UserRole.admin) args.withDeleted = true;
-        if (req.user?.role === UserRole.user && (req.method !== 'GET' || req.params.id === 'me'))
-            args.where[this.controller.pk] = req.user!.id;
+        if (req.method !== 'GET') args.where[this.controller.pk] = req.user!.id;
         return args;
     }
 
