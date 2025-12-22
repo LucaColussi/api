@@ -44,7 +44,7 @@ export default class PostRoute extends ContentRoute {
          *       - $ref: '#/components/parameters/sort'
          *       - $ref: '#/components/parameters/order'
          *       - name: user
-         *         in: path
+         *         in: query
          *         schema:
          *           type: integer
          *         description: Select only post of the specified user
