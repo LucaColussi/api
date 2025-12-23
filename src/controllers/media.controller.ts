@@ -14,8 +14,18 @@ export default class MediaController extends BaseController {
     static readonly VIDEO_DIR = path.join(this.UPLOAD_DIR, 'videos');
 
     // Supported file types
-    static readonly IMAGE_MIMETYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/bmp', 'image/tiff'];
-    static readonly VIDEO_MIMETYPES = ['video/mp4', 'video/webm', 'video/ogg', 'video/quicktime', 'video/x-msvideo', 'video/x-matroska'];
+    static readonly IMAGE_MIMETYPES = ['image/jpeg', 'image/png', 'image/gif'];
+    static readonly VIDEO_MIMETYPES = ['video/mp4', 'video/webm', 'video/x-msvideo', 'video/x-matroska'];
+
+    static readonly extMap: Record<string, string> = {
+        'video/mp4': '.mp4',
+        'video/webm': '.webm',
+        'video/x-msvideo': '.avi',
+        'video/x-matroska': '.mkv',
+        'image/jpeg': '.jpg',
+        'image/png': '.png',
+        'image/gif': '.gif',
+    };
 
     /**
      * Ensures the upload directories exist
@@ -23,6 +33,10 @@ export default class MediaController extends BaseController {
     static async ensureUploadDirs(): Promise<void> {
         await fs.mkdir(this.IMAGE_DIR, { recursive: true });
         await fs.mkdir(this.VIDEO_DIR, { recursive: true });
+    }
+
+    static {
+        this.ensureUploadDirs().then();
     }
 
     /**
@@ -52,8 +66,6 @@ export default class MediaController extends BaseController {
      * Saves an image file, converting it to JPEG format
      */
     static async saveImage(file: fileUpload.UploadedFile, id: number): Promise<string> {
-        await this.ensureUploadDirs();
-        
         const filename = `${id}.jpg`;
         const filepath = path.join(this.IMAGE_DIR, filename);
         
@@ -68,19 +80,10 @@ export default class MediaController extends BaseController {
      * Saves a video file
      */
     static async saveVideo(file: fileUpload.UploadedFile, id: number): Promise<string> {
-        await this.ensureUploadDirs();
-        
         // Determine file extension based on mimetype
-        const extMap: Record<string, string> = {
-            'video/mp4': '.mp4',
-            'video/webm': '.webm',
-            'video/ogg': '.ogg',
-            'video/quicktime': '.mov',
-            'video/x-msvideo': '.avi',
-            'video/x-matroska': '.mkv'
-        };
+
         
-        const ext = extMap[file.mimetype] || '.mp4';
+        const ext = this.extMap[file.mimetype] || '.mp4';
         const filename = `${id}${ext}`;
         const filepath = path.join(this.VIDEO_DIR, filename);
         
@@ -113,5 +116,34 @@ export default class MediaController extends BaseController {
             // File might not exist, ignore the error
             console.warn(`Could not delete media file: ${fullPath}`);
         }
+    }
+
+    static async getBuffer(media: Media): Promise<{ data: Buffer; type: string; filename: string } | null> {
+        const ext = this.extMap[media.type];
+        const filename = `${media.id}${ext}`;
+        
+        try {
+            if (media.type.includes('image')) {
+                const filepath = path.join(this.IMAGE_DIR, `${media.id}.jpg`);
+                const data = await fs.readFile(filepath);
+                return { data, type: 'image/jpeg', filename: `${media.id}.jpg` };
+            } else {
+                const filepath = path.join(this.VIDEO_DIR, filename);
+                const data = await fs.readFile(filepath);
+                return { data, type: media.type, filename };
+            }
+        } catch (err) {
+            console.error(`Could not read media file for id ${media.id}:`, err);
+            return null;
+        }
+    }
+
+    static async getMedia(id: number): Promise<any> {
+        const [media, length] = await this.getAll({ where: { content: id }});
+        if (length === 0) return [];
+        
+        const res = [];
+        for (const m of media) res.push(this.getBuffer(m));
+        return Promise.all(res);
     }
 }

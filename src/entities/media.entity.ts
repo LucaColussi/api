@@ -8,18 +8,18 @@ import LocalizedContent from "./localizedContent.entity";
  *     Media:
  *       type: object
  *       required:
- *         - path
+ *         - type
  *         - content
  *       properties:
  *         id:
  *           type: integer
  *           example: 1
  *           description: Auto-generated media ID
- *         path:
+ *         type:
  *           type: string
- *           maxLength: 500
- *           example: "/media/image.jpg"
- *           description: path of the media resource on the server
+ *           maxLength: 5
+ *           example: "jpg"
+ *           description: type of the media resource on the server
  *         content:
  *           $ref: '#/components/schemas/LocalizedContent'
  */
@@ -28,7 +28,7 @@ export default abstract class Media {
     @PrimaryGeneratedColumn()
     id: number
 
-    @Column({length: 16})
+    @Column({length: 32})
     type: string
 
     @ManyToOne(() => LocalizedContent, event => event.media)

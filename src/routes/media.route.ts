@@ -22,17 +22,9 @@ export default class MediaRoute extends BaseRoute {
      * Get all media for a specific content
      */
     static override async getAll(req: Request, res: Response) {
-        try {
-            const contentId = req.params.content;
-            const args = this.parseGetAll(req);
-            
-            if (contentId) {
-                args.where = { content: { id: parseInt(contentId) } };
-            }
-            args.relations = ['content'];
-            
-            const [data, total] = await this.controller.getAll(args);
-            res.header('Total-Items', total.toString());
+        try {           
+            const data = await this.controller.getMedia(parseInt(req.params.content));
+            res.header('Total-Items', (data.length).toString());
             return res.status(HttpStatusCode.OK).json(data);
         } catch (err) {
             return res.status(HttpStatusCode.BadRequest).json({ error: (err as Error).message });
@@ -72,8 +64,6 @@ export default class MediaRoute extends BaseRoute {
                 '.webp': 'image/webp',
                 '.mp4': 'video/mp4',
                 '.webm': 'video/webm',
-                '.ogg': 'video/ogg',
-                '.mov': 'video/quicktime',
                 '.avi': 'video/x-msvideo',
                 '.mkv': 'video/x-matroska'
             };
