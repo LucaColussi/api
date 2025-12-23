@@ -10,3 +10,7 @@ export function verifyUser(token: string) {
 export function signUser(payload: object) {
     return jwt.sign(payload, secretKey, {expiresIn: '1 day'});
 }
+
+export function signPartner(payload: object) {
+    return jwt.sign(payload, secretKey, {expiresIn: '7 day'});
+}

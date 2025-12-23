@@ -12,7 +12,6 @@ export default class PostRoute extends ContentRoute {
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
         if (req.query.user) args.where = {author: {id: parseInt(req.query.user as string)}};
-        console.log(args.where);
         return args;
     }
 

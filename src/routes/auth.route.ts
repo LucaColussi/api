@@ -1,11 +1,13 @@
 import {Request, Response, Router} from "express";
 import {HttpStatusCode} from "../utils/httpStatusCode";
 import {getUser} from "../utils/user.util";
-import {signUser} from "../utils/jwt.util";
+import {signPartner, signUser} from "../utils/jwt.util";
 import UserClass, {Partner, User} from "../entities/user.entity";
 import UserController from "../controllers/user.controller";
 import PartnerController from "../controllers/partner.controller";
 import UserClassController from "../controllers/userClass.controller";
+import {UserRole} from "../dtos/user.dto";
+import {auth} from "../middlewares/auth.middleware";
 
 export default class AuthRoute {
     static async login(req: Request, res: Response) {
@@ -44,21 +46,39 @@ export default class AuthRoute {
             });
     }
 
-    static async registerPartner(req: Request, res: Response) {
-        const userObj = Object.assign(new Partner(), req.body);
-        if (!userObj.username || !userObj.email || !userObj.password)
+    static async checkPartner(email: string, username: string): Promise<{status: HttpStatusCode, message: {error?: string}}> {
+        const checkPartner = await (PartnerController.getOne({where: [{email}, {username}]}));
+        if (checkPartner) return {status: HttpStatusCode.Conflict, message: {error: 'username or email already in use'}};
+        return {status: HttpStatusCode.OK, message: {}};
+    }
+
+    static async approvePartner(req: Request, res: Response) {
+        const partner = Object.assign(new Partner(), req.body);
+        if (!partner.email || !partner.username)
             return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
 
-        const user = await getUser(userObj.email);
-        if (user) return res.status(HttpStatusCode.Conflict).json({error: 'email already in use'});
+        const {status, message} = await this.checkPartner(partner.email, partner.username);
+        if (status !== HttpStatusCode.OK) return res.status(status as number).json(message);
 
-        return PartnerController.insert(userObj)
-            .then(() => {
-                return this.login(req, res);
-            })
-            .catch((err: Error) => {
-                return res.status(HttpStatusCode.BadRequest).json({error: err.message});
-            });
+        const token = signPartner({email: partner.email, username: partner.username});
+        return res.status(HttpStatusCode.OK).json({token});
+    }
+
+    static async registerPartner(req: Request, res: Response) {
+        if (!req.user) return res.status(HttpStatusCode.BadRequest).json({error: 'missing or invalid token'});
+        req.body['email'] = req.user.email;
+        req.body['username'] = req.user.username;
+        const partner = Object.assign(new Partner(), req.body);
+        if (!partner.password) return res.status(HttpStatusCode.BadRequest).json({error: 'missing data'});
+
+        const {status, message} = await this.checkPartner(partner.email, partner.username);
+        if (status !== HttpStatusCode.OK) return res.status(status as number).json(message);
+
+        return PartnerController.insert(partner).then(() => {
+            return this.login(req, res);
+        }).catch((err: Error) => {
+            return res.status(HttpStatusCode.BadRequest).json({error: err.message});
+        });
     }
 
     static setRoutes(router: Router) {
@@ -136,7 +156,11 @@ export default class AuthRoute {
          *       content:
          *         application/json:
          *           schema:
-         *             $ref: '#/components/schemas/Partner'
+         *             type: object
+         *             properties:
+         *               password:
+         *                 type: string
+         *                 format: password
          *     responses:
          *       200:
          *         description: Registration successful, returns JWT token
@@ -153,5 +177,43 @@ export default class AuthRoute {
          *         description: Email already in use
          */
         router.route('/partner/register').post(this.registerPartner.bind(this));
+        /**
+         * @openapi
+         * /partner/create:
+         *   post:
+         *     summary: Create a new partner
+         *     tags: [Auth]
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             type: object
+         *             properties:
+         *               email:
+         *                 type: string
+         *                 format: email
+         *               username:
+         *                 type: string
+         *     responses:
+         *       200:
+         *         description: Registration successful, returns JWT token
+         *         content:
+         *           application/json:
+         *             schema:
+         *               type: object
+         *               properties:
+         *                 token:
+         *                   type: string
+         *       400:
+         *         description: Missing or invalid data
+         *       401:
+         *         description: Unauthorized (requires admin role)
+         *       403:
+         *         $ref: '#/components/responses/Forbidden'
+         *       409:
+         *         description: Email or username already in use
+         */
+        router.route('/partner/create').post(auth([UserRole.admin]), this.approvePartner.bind(this));
     }
 }
