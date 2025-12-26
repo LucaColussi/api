@@ -13,6 +13,8 @@ ENV DB_PASS=postgres
 
 ENV JWT_SECRET='rSkD$*L0@iS6G*'
 
+ENV UPLOAD_PATH=/data/uploads
+
 COPY package*.json ./
 RUN npm install && npm install -g ts-node nodemon
 

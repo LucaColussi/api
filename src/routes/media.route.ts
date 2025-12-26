@@ -14,6 +14,13 @@ export default class MediaRoute extends BaseRoute {
     static route = '/media';
 
     static override async insertGuard(req: Request) {
+        // @Copypasta
+        console.log('--- Debug Guard ---');
+        console.log('ContentType:', req.headers['content-type']);
+        console.log('Has Files:', !!req.files);
+        console.log('File Keys:', req.files ? Object.keys(req.files) : 'none');
+        console.log('Body:', req.body);
+
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
         return req.body;
     }
@@ -86,6 +93,10 @@ export default class MediaRoute extends BaseRoute {
             const file = req.files?.file || req.files?.image || req.files?.video;
             if (!file) return res.status(HttpStatusCode.BadRequest).json({error: 'file not found'});
 
+            // Validate content ID is provided
+            const contentId = req.body.content || req.query.content;
+            if (!contentId) return res.status(HttpStatusCode.BadRequest).json({error: 'content ID is required'});
+
             const uploadedFile = file as fileUpload.UploadedFile;
             
             // Validate file type
@@ -93,7 +104,10 @@ export default class MediaRoute extends BaseRoute {
                 return res.status(HttpStatusCode.BadRequest).json({ error: 'Unsupported file type' });
             }
 
-            const result: Media = await this.controller.insert({type: uploadedFile.mimetype});
+            const result: Media = await this.controller.insert({
+                type: uploadedFile.mimetype,
+                content: { id: parseInt(contentId) }
+            });
             if (!result) return res.sendStatus(HttpStatusCode.Conflict);
             
             await MediaController.saveMedia(uploadedFile, result.id);
@@ -181,12 +195,24 @@ export default class MediaRoute extends BaseRoute {
          *     tags: [Media]
          *     security:
          *       - bearerAuth: []
+         *     parameters:
+         *       - in: query
+         *         name: content
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Content ID (post/event) to associate the media with
          *     requestBody:
          *       required: true
          *       content:
-         *         application/json:
+         *         multipart/form-data:
          *           schema:
-         *             $ref: '#/components/schemas/Media'
+         *             type: object
+         *             properties:
+         *               file:
+         *                 type: string
+         *                 format: binary
+         *                 description: The media file to upload
          *     responses:
          *       201:
          *         description: Media uploaded successfully
@@ -195,7 +221,7 @@ export default class MediaRoute extends BaseRoute {
          *             schema:
          *               $ref: '#/components/schemas/Media'
          *       400:
-         *         description: Invalid input
+         *         description: Invalid input or missing content ID
          *       401:
          *         description: Unauthorized
          *       403:
