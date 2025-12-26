@@ -81,10 +81,10 @@ export default class MediaRoute extends BaseRoute {
     static override async insert(req: Request, res: Response) {
         try {
             const data = await this.insertGuard(req);
-            if (!data) return res.sendStatus(HttpStatusCode.BadRequest);
+            if (!data) return res.status(HttpStatusCode.BadRequest).json({error: 'insertGuard failed'});
 
             const file = req.files?.file || req.files?.image || req.files?.video;
-            if (!file) return res.sendStatus(HttpStatusCode.BadRequest);
+            if (!file) return res.status(HttpStatusCode.BadRequest).json({error: 'file not found'});
 
             const uploadedFile = file as fileUpload.UploadedFile;
             
