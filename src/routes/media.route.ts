@@ -15,11 +15,11 @@ export default class MediaRoute extends BaseRoute {
 
     static override async insertGuard(req: Request) {
         // @Copypasta
-        console.log('--- Debug Guard ---');
-        console.log('ContentType:', req.headers['content-type']);
-        console.log('Has Files:', !!req.files);
-        console.log('File Keys:', req.files ? Object.keys(req.files) : 'none');
-        console.log('Body:', req.body);
+        //console.log('--- Debug Guard ---');
+        //console.log('ContentType:', req.headers['content-type']);
+        //console.log('Has Files:', !!req.files);
+        //console.log('File Keys:', req.files ? Object.keys(req.files) : 'none');
+        //console.log('Body:', req.body);
 
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
         return req.body;
@@ -46,13 +46,11 @@ export default class MediaRoute extends BaseRoute {
             const media = await this.controller.getOne(this.getOneCondition(req));
             if (!media) return res.sendStatus(HttpStatusCode.NotFound);
 
-            // Check if client wants JSON metadata or the actual file
             const acceptHeader = req.headers.accept || '';
             if (acceptHeader.includes('application/json')) {
                 return res.status(HttpStatusCode.OK).json(media);
             }
 
-            // Return the actual file
             const filePath = path.join(MediaController.UPLOAD_DIR, media.id);
             
             try {
@@ -61,7 +59,6 @@ export default class MediaRoute extends BaseRoute {
                 return res.sendStatus(HttpStatusCode.NotFound);
             }
 
-            // Determine content type based on file extension
             const ext = path.extname(filePath).toLowerCase();
             const mimeTypes: Record<string, string> = {
                 '.jpg': 'image/jpeg',
@@ -93,13 +90,11 @@ export default class MediaRoute extends BaseRoute {
             const file = req.files?.file || req.files?.image || req.files?.video;
             if (!file) return res.status(HttpStatusCode.BadRequest).json({error: 'file not found'});
 
-            // Validate content ID is provided
             const contentId = req.body.content || req.query.content;
             if (!contentId) return res.status(HttpStatusCode.BadRequest).json({error: 'content ID is required'});
 
             const uploadedFile = file as fileUpload.UploadedFile;
             
-            // Validate file type
             if (!MediaController.isImage(uploadedFile) && !MediaController.isVideo(uploadedFile)) {
                 return res.status(HttpStatusCode.BadRequest).json({ error: 'Unsupported file type' });
             }
