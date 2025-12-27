@@ -24,7 +24,7 @@ import LocalizedContent from "./localizedContent.entity";
  *           $ref: '#/components/schemas/LocalizedContent'
  */
 @Entity()
-export default abstract class Media {
+export default class Media {
     @PrimaryGeneratedColumn()
     id: number
 

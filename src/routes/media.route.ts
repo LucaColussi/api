@@ -20,9 +20,9 @@ export default class MediaRoute extends BaseRoute {
         //console.log('Has Files:', !!req.files);
         //console.log('File Keys:', req.files ? Object.keys(req.files) : 'none');
         //console.log('Body:', req.body);
-
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
-        return req.body;
+        const data = Object.assign(new Media(), req.body);
+        return data;
     }
 
     /**
@@ -90,7 +90,7 @@ export default class MediaRoute extends BaseRoute {
             const file = req.files?.file || req.files?.image || req.files?.video;
             if (!file) return res.status(HttpStatusCode.BadRequest).json({error: 'file not found'});
 
-            const contentId = req.body.content || req.query.content;
+            const contentId = req.body.content;
             if (!contentId) return res.status(HttpStatusCode.BadRequest).json({error: 'content ID is required'});
 
             const uploadedFile = file as fileUpload.UploadedFile;
@@ -155,7 +155,7 @@ export default class MediaRoute extends BaseRoute {
          *             description: Total number of media
          */
         router.route(`${this.route}s/:content`).get(auth(UserAll), this.getAll.bind(this));
-        router.route(`${this.route}s`).get(auth(UserAll), this.getAll.bind(this));
+        router.route(`${this.route}s/:content`).get(auth(UserAll), this.getAll.bind(this));
         /**
          * @openapi
          * /media/{id}:
@@ -190,13 +190,6 @@ export default class MediaRoute extends BaseRoute {
          *     tags: [Media]
          *     security:
          *       - bearerAuth: []
-         *     parameters:
-         *       - in: query
-         *         name: content
-         *         schema:
-         *           type: integer
-         *         required: true
-         *         description: Content ID (post/event) to associate the media with
          *     requestBody:
          *       required: true
          *       content:
