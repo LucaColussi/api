@@ -8,6 +8,7 @@ import {HttpStatusCode} from "../utils/httpStatusCode";
 import Media from "../entities/media.entity";
 import path from "path";
 import fs from "fs/promises";
+import ContentController from "../controllers/content.controller";
 
 export default class MediaRoute extends BaseRoute {
     static controller = MediaController;
@@ -22,6 +23,8 @@ export default class MediaRoute extends BaseRoute {
         //console.log('Body:', req.body);
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
         const data = Object.assign(new Media(), req.body);
+        const content = await ContentController.getOne({where: {content: {id: data.content}}});
+        if (content.author !== req.user!.id) return null;
         return data;
     }
 

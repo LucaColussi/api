@@ -108,7 +108,7 @@ export default class MediaController extends BaseController {
     }
 
     static async getMedia(id: number): Promise<any> {
-        const [media, length] = await this.getAll({ where: { content: { id: id } }});
+        const [media, length] = await this.getAll({ where: { content: { id } }});
         if (length === 0) return [];
         
         const res = [];
