@@ -6,6 +6,9 @@
   "scripts": {
     "start": "node ./dist/app.js",
     "build": "tsc",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "populate": "tsc && DB_SYNC=true node ./dist/data/populate.js",
     "trash": "tsc && node ./dist/data/trash.js",
     "popula": "tsc && node ./dist/data/trash.js && node ./dist/data/populate.js"
@@ -31,9 +34,12 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^4.17.17",
     "@types/express-fileupload": "^1.5.1",
+    "@types/jest": "^30.0.0",
     "@types/jsonwebtoken": "^9.0.9",
     "@types/swagger-jsdoc": "^6.0.4",
     "@types/swagger-ui-express": "^4.1.8",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
     "typeorm": "^0.3.25",
     "typescript": "^5.8.3"
   }
