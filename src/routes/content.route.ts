@@ -2,7 +2,6 @@ import {Request, Response} from 'express';
 import {HttpStatusCode} from '../utils/httpStatusCode';
 import BaseRoute from "./base";
 import ContentController from "../controllers/content.controller";
-import MediaController from '../controllers/media.controller';
 
 export default abstract class ContentRoute extends BaseRoute {
     static override controller = ContentController;
@@ -22,12 +21,6 @@ export default abstract class ContentRoute extends BaseRoute {
     static override async getAll(req: Request, res: Response) {
         try {
             const [data, total] = await this.controller.getAllContent(this.parseGetAll(req), req.user?.id);
-            if (total > 0) {
-                for (const content of data) {
-                    // @ts-ignore
-                    if (content.media) content.media = await MediaController.getMedia(content.id);
-                }
-            }
             res.header('Total-Items', total.toString());
             return res.status(HttpStatusCode.OK).json(data);
         } catch (err) {
@@ -39,8 +32,6 @@ export default abstract class ContentRoute extends BaseRoute {
         try {
             const data = await this.controller.getOneContent(this.getOneCondition(req), req.user?.id);
             if (!data) return res.sendStatus(HttpStatusCode.NotFound);
-            // @ts-ignore
-            if (data.media) data.media = await MediaController.getMedia(data.id);
             return res.status(HttpStatusCode.OK).json(data);
         } catch (err) {
             return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});

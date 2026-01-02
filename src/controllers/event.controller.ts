@@ -1,41 +1,20 @@
 import Event from '../entities/event.entity'
-import ContentController from "./content.controller";
 import {FindOneOptions} from "typeorm/find-options/FindOneOptions";
+import LocalizedContentController from "./localizedContent.controller";
 
-export default class EventController extends ContentController {
+export default class EventController extends LocalizedContentController {
     static entity: any = Event;
 
     static override getQuery(alias: string, args: FindOneOptions, userID?: number) {
-        let qb = this.qb(alias)
-            .loadRelationCountAndMap(`${alias}.votes_count`, `${alias}.votes`)
+        let qb = super.getQuery(alias, args, userID)
             .loadRelationCountAndMap(`${alias}.participants_count`, `${alias}.participants`);
         if (userID) {
-            qb = qb.loadRelationCountAndMap(
-                `${alias}.has_voted`,
-                `${alias}.votes`,
-                'vote',
-                (subQb) => subQb.where({id: userID})
-            );
             qb = qb.loadRelationCountAndMap(
                 `${alias}.is_participate`,
                 `${alias}.participants`,
                 'participants',
                 (subQb) => subQb.where({id: userID})
             );
-        }
-        if (args.relations) {
-            if (Array.isArray(args.relations)) {
-                args.relations.forEach(rel => qb = qb.leftJoinAndSelect(`${alias}.${rel}`, rel));
-            } else {
-                Object.entries(args.relations).forEach(([rel, fields]) => {
-                    qb = qb.leftJoin(`${alias}.${rel}`, rel);
-                    if (Array.isArray(fields)) {
-                        qb = qb.addSelect(fields.map(f => `${rel}.${f}`));
-                    } else {
-                        qb = qb.addSelect(rel);
-                    }
-                });
-            }
         }
         return qb;
     }

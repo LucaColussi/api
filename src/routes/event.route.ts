@@ -1,12 +1,12 @@
-import ContentRoute from './content.route';
 import EventController from "../controllers/event.controller";
 import {Request, Response, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserRole, UserSpecial, UserUsers} from "../dtos/user.dto";
 import Event from "../entities/event.entity";
 import { HttpStatusCode } from '../utils/httpStatusCode';
+import LocalizedContentRoute from "./localizedContent.route";
 
-export default class EventRoute extends ContentRoute {
+export default class EventRoute extends LocalizedContentRoute {
     static controller = EventController;
     static route = '/event';
 

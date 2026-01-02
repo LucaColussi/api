@@ -54,6 +54,8 @@ export default class LocalizedContent extends Content {
     @OneToMany(() => Comment, comment => comment.content)
     comments: Comment[];
 
+    comments_count: number;
+
     @OneToMany(() => Media, media => media.content)
     media: Media[];
 

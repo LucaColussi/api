@@ -63,6 +63,10 @@ export default class UserClass {
     role: UserRole;
 
     @Index()
+    @Column({unique: true, nullable: true})
+    username?: string;
+
+    @Index()
     @Column({unique: true})
     email: string;
 
@@ -167,9 +171,7 @@ export class Admin extends UserClass {}
  */
 @ChildEntity(UserRole.partner)
 export class Partner extends UserClass {
-    @Index()
-    @Column({unique: true})
-    username: string;
+    declare username: string;
 
     static editable() {
         return super.editable().concat(['username']);
@@ -217,9 +219,7 @@ export class Partner extends UserClass {
 // TODO: check if name user gives any problems with postgres
 @ChildEntity(UserRole.user)
 export class User extends UserClass {
-    @Index()
-    @Column({unique: true})
-    username: string;
+    declare username: string;
 
     static editable() {
         return super.editable().concat(['username']);

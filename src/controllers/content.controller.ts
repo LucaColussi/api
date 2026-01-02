@@ -9,7 +9,9 @@ export default class ContentController extends BaseController {
     }
 
     static getQuery(alias: string, args: FindOneOptions, userID?: number) {
-        let qb = this.qb(alias).loadRelationCountAndMap(`${alias}.votes_count`, `${alias}.votes`);
+        let qb = this.qb(alias)
+            .loadRelationCountAndMap(`${alias}.votes_count`, `${alias}.votes`);
+
         if (args.where) qb = qb.where(args.where);
         
         if (userID) {

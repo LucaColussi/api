@@ -1,6 +1,6 @@
 import Post from '../entities/post.entity'
-import ContentController from "./content.controller";
+import LocalizedContentController from "./localizedContent.controller";
 
-export default class PostController extends ContentController {
+export default class PostController extends LocalizedContentController {
     static entity: any = Post;
 }

@@ -3,9 +3,9 @@ import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserRole, UserUsers} from "../dtos/user.dto";
 import Post from "../entities/post.entity";
-import ContentRoute from "./content.route";
+import LocalizedContentRoute from "./localizedContent.route";
 
-export default class PostRoute extends ContentRoute {
+export default class PostRoute extends LocalizedContentRoute {
     static controller = PostController;
     static route = '/post';
 
