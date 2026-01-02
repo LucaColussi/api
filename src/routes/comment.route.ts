@@ -11,7 +11,7 @@ export default class CommentRoute extends ContentRoute {
 
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
-        args.where = {content: {id: parseInt(req.params.content)}};
+        args.where = {content: {id: parseInt(req.params.id)}};
         return args;
     }
 
@@ -69,7 +69,7 @@ export default class CommentRoute extends ContentRoute {
          *               type: integer
          *             description: Total number of comments
          */
-        router.route(`${this.route}s`).get(this.getAll.bind(this));
+        router.route(`${this.route}s/:id`).get(this.getAll.bind(this));
         /**
          * @openapi
          * /comment/{id}:
