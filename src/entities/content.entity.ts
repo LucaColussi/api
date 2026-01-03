@@ -34,6 +34,10 @@ import UserClass from "./user.entity";
  *           description: Content text
  *         author:
  *           $ref: '#/components/schemas/UserClass'
+ *         votes_count:
+ *           type: integer
+ *           example: 10
+ *           description: Number of votes this content has received
  *         deleted_at:
  *           type: string
  *           format: date-time
@@ -55,6 +59,9 @@ import UserClass from "./user.entity";
 export default class Content {
     @PrimaryGeneratedColumn()
     id: number;
+
+    @Column()
+    type: string;
 
     @Column({length: 2000})
     description: string;
