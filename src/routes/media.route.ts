@@ -1,7 +1,7 @@
 import BaseRoute from './base';
 import MediaController from "../controllers/media.controller";
 import fileUpload from 'express-fileupload';
-import {Router, Request, Response} from "express";
+import {Request, Response, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserAll, UserUsers} from "../dtos/user.dto";
 import {HttpStatusCode} from "../utils/httpStatusCode";
@@ -15,35 +15,25 @@ export default class MediaRoute extends BaseRoute {
     static route = '/media';
 
     static override async insertGuard(req: Request) {
-        // @Copypasta
-        //console.log('--- Debug Guard ---');
-        //console.log('ContentType:', req.headers['content-type']);
-        //console.log('Has Files:', !!req.files);
-        //console.log('File Keys:', req.files ? Object.keys(req.files) : 'none');
-        //console.log('Body:', req.body);
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
         const data = Object.assign(new Media(), req.body);
+        if (!data.content) return null;
         const content = await ContentController.getOne({where: {content: {id: data.content}}});
+        if (!content) return null;
         if (content.author !== req.user!.id) return null;
         return data;
     }
 
-    /**
-     * Get all media for a specific content
-     */
     static override async getAll(req: Request, res: Response) {
-        try {           
+        try {
             const data = await this.controller.getMedia(parseInt(req.params.content));
             res.header('Total-Items', (data.length).toString());
             return res.status(HttpStatusCode.OK).json(data);
         } catch (err) {
-            return res.status(HttpStatusCode.BadRequest).json({ error: (err as Error).message });
+            return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});
         }
     }
 
-    /**
-     * Get a single media file by ID - returns the actual file
-     */
     static override async getOne(req: Request, res: Response) {
         try {
             const media = await this.controller.getOne(this.getOneCondition(req));
@@ -55,7 +45,7 @@ export default class MediaRoute extends BaseRoute {
             }
 
             const filePath = path.join(MediaController.UPLOAD_DIR, media.id);
-            
+
             try {
                 await fs.access(filePath);
             } catch {
@@ -77,37 +67,31 @@ export default class MediaRoute extends BaseRoute {
 
             const contentType = mimeTypes[ext] || 'application/octet-stream';
             res.setHeader('Content-Type', contentType);
-            
+
             const fileBuffer = await fs.readFile(filePath);
             return res.send(fileBuffer);
         } catch (err) {
-            return res.status(HttpStatusCode.BadRequest).json({ error: (err as Error).message });
+            return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});
         }
     }
 
     static override async insert(req: Request, res: Response) {
         try {
             const data = await this.insertGuard(req);
-            if (!data) return res.status(HttpStatusCode.BadRequest).json({error: 'insertGuard failed'});
+            if (!data) return res.status(HttpStatusCode.BadRequest).json({error: 'bad values'});
 
-            const file = req.files?.file || req.files?.image || req.files?.video;
-            if (!file) return res.status(HttpStatusCode.BadRequest).json({error: 'file not found'});
+            const uploadedFile = (req.files?.file || req.files?.image || req.files?.video) as fileUpload.UploadedFile;
 
-            const contentId = req.body.content;
-            if (!contentId) return res.status(HttpStatusCode.BadRequest).json({error: 'content ID is required'});
-
-            const uploadedFile = file as fileUpload.UploadedFile;
-            
             if (!MediaController.isImage(uploadedFile) && !MediaController.isVideo(uploadedFile)) {
-                return res.status(HttpStatusCode.BadRequest).json({ error: 'Unsupported file type' });
+                return res.status(HttpStatusCode.BadRequest).json({error: 'Unsupported file type'});
             }
 
             const result: Media = await this.controller.insert({
                 type: uploadedFile.mimetype,
-                content: { id: parseInt(contentId) }
+                content: {id: data.content.id}
             });
-            if (!result) return res.sendStatus(HttpStatusCode.Conflict);
-            
+            if (!result) return res.sendStatus(HttpStatusCode.InternalServerError);
+
             await MediaController.saveMedia(uploadedFile, result.id);
 
             return res.status(HttpStatusCode.Created).json(result);

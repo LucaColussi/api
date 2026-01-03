@@ -48,27 +48,23 @@ export default class MediaController extends BaseController {
             .toBuffer();
     }
 
-    static async saveImage(file: fileUpload.UploadedFile, id: number): Promise<string> {
+    static async saveImage(file: fileUpload.UploadedFile, id: number): Promise<any> {
         const filename = `${id}.jpg`;
         const filepath = path.join(this.IMAGE_DIR, filename);
         
         const jpegBuffer = await this.convertToJpeg(file.data);
-        await fs.writeFile(filepath, jpegBuffer);
-        
-        return `/uploads/images/${filename}`;
+        return await fs.writeFile(filepath, jpegBuffer);
     }
 
-    static async saveVideo(file: fileUpload.UploadedFile, id: number): Promise<string> {
+    static async saveVideo(file: fileUpload.UploadedFile, id: number): Promise<any> {
         const ext = this.extMap[file.mimetype] || '.mp4';
         const filename = `${id}${ext}`;
         const filepath = path.join(this.VIDEO_DIR, filename);
         
-        await fs.writeFile(filepath, file.data);
-        
-        return `/uploads/videos/${filename}`;
+        return await fs.writeFile(filepath, file.data);
     }
 
-    static async saveMedia(file: fileUpload.UploadedFile, id: number): Promise<string> {
+    static async saveMedia(file: fileUpload.UploadedFile, id: number): Promise<any> {
         if (this.isImage(file)) {
             return this.saveImage(file, id);
         } else if (this.isVideo(file)) {
@@ -94,15 +90,17 @@ export default class MediaController extends BaseController {
         try {
             if (media.type.includes('image')) {
                 const filepath = path.join(this.IMAGE_DIR, `${media.id}.jpg`);
+                await fs.access(filepath);
                 const data = await fs.readFile(filepath);
                 return { data, type: 'image/jpeg', filename: `${media.id}.jpg` };
             } else {
                 const filepath = path.join(this.VIDEO_DIR, filename);
+                await fs.access(filepath);
                 const data = await fs.readFile(filepath);
                 return { data, type: media.type, filename };
             }
         } catch (err) {
-            console.error(`Could not read media file for id ${media.id}:`, err);
+            console.log(`Could not read media file for id ${media.id}:`, err);
             return null;
         }
     }

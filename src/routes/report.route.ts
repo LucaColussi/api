@@ -12,6 +12,7 @@ export default class ReportRoute extends BaseRoute {
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
         args.relations = ['content', 'author'];
+        // args.where = {content: {deleted_at: null}};
         return args;
     }
 
