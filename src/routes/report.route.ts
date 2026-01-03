@@ -4,6 +4,7 @@ import {Request, Router} from "express";
 import {auth} from "../middlewares/auth.middleware";
 import {UserRole, UserUsers} from "../dtos/user.dto";
 import Report from "../entities/report.entity";
+import ContentController from "../controllers/content.controller";
 
 export default class ReportRoute extends BaseRoute {
     static controller = ReportController;
@@ -22,9 +23,12 @@ export default class ReportRoute extends BaseRoute {
         return args;
     }
 
-    static override insertGuard(req: Request) {
+    static override async insertGuard(req: Request) {
         const data = Object.assign(new Report(), req.body);
         data.author = req.user!.id;
+        if (!data.content) return null;
+        const content = await ContentController.getOne({where: {id: data.content}});
+        if (!content) return null;
         return data;
     }
 
