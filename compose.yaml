@@ -11,6 +11,7 @@ services:
       DB_HOST: db
     volumes:
       - ./src:/app/src:ro
+      - ./static:/app/static:ro
       - ./tsconfig.json:/app/tsconfig.json:ro
     command: nodemon --watch src --ext ts --exec "ts-node src/app.ts"
 

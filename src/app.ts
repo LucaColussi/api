@@ -55,16 +55,15 @@ async function initApp(): Promise<void> {
 
         app.use(express.json({limit: '1mb'}));
 
-        // @Copypasta
         app.use(express.urlencoded({ extended: true }));
 
-        // @Copypasta
         app.use(fileUpload({
             limits: { fileSize: 50 * 1024 * 1024 },
             useTempFiles: false,
         }));
 
         app.use('/uploads', express.static(MediaController.UPLOAD_DIR));
+        app.use('/', express.static(path.join(__dirname, '../static')));
         
         app.use(logMiddleware);
         app.use(tryAuth);
