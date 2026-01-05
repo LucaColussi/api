@@ -15,11 +15,15 @@ export default class MediaRoute extends BaseRoute {
     static route = '/media';
 
     static override async insertGuard(req: Request) {
+        console.log('req.files');
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
         const data = Object.assign(new Media(), req.body);
+        console.log('data.content');
         if (!data.content) return null;
         const content = await ContentController.getOne({where: {content: {id: data.content}}});
+        console.log('content');
         if (!content) return null;
+        console.log('content.author');
         if (content.author !== req.user!.id) return null;
         return data;
     }

@@ -26,6 +26,7 @@ export enum EventCategoryType {
  *     Event:
  *       type: object
  *       required:
+ *         - title
  *         - description
  *         - latitude
  *         - longitude
@@ -38,8 +39,14 @@ export enum EventCategoryType {
  *           type: integer
  *           example: 1
  *           description: Auto-generated event ID
+ *         title:
+ *           type: string
+ *           maxLength: 200
+ *           example: "Community Cleanup"
+ *           description: Event title
  *         description:
  *           type: string
+ *           maxLength: 2000
  *           example: "Community cleanup event"
  *           description: Event description
  *         latitude:
@@ -113,6 +120,9 @@ export default class Event extends LocalizedContent {
     })
     event_type: EventCategoryType;
 
+    @Column({length: 200})
+    title: string;
+
     @ManyToMany(() => UserClass)
     @JoinTable({name: 'participants'})
     participants: UserClass[];
@@ -131,6 +141,6 @@ export default class Event extends LocalizedContent {
     end_date: Date;
 
     static editable() {
-        return super.editable().concat(['start_date', 'end_date', 'event_type', 'max_participants']);
+        return super.editable().concat(['title', 'start_date', 'end_date', 'event_type', 'max_participants']);
     }
 }

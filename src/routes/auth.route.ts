@@ -47,7 +47,7 @@ export default class AuthRoute {
     }
 
     static async checkPartner(email: string, username: string): Promise<{status: HttpStatusCode, message: {error?: string}}> {
-        const checkPartner = await (PartnerController.getOne({where: [{email}, {username}]}));
+        const checkPartner = await (UserController.getOne({where: [{email}, {username}]}));
         if (checkPartner) return {status: HttpStatusCode.Conflict, message: {error: 'username or email already in use'}};
         return {status: HttpStatusCode.OK, message: {}};
     }
