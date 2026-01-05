@@ -32,10 +32,12 @@ export default class EventRoute extends LocalizedContentRoute {
     static async setParticipation(req: Request, res: Response) {
         try {
             if (req.method === 'POST') {
-                await this.controller.insertParticipation(parseInt(req.params.id), req.user!.id);
+                const result = await this.controller.insertParticipation(parseInt(req.params.id), req.user!.id);
+                if (result === false) return res.status(HttpStatusCode.BadRequest).json({error: 'cannot participate to this event'});
                 return res.sendStatus(HttpStatusCode.OK);
             } else if (req.method === 'DELETE') {
-                await this.controller.removeParticipation(parseInt(req.params.id), req.user!.id);
+                const result = await this.controller.removeParticipation(parseInt(req.params.id), req.user!.id);
+                if (result === false) return res.status(HttpStatusCode.BadRequest).json({error: 'cannot remove participation to this event'});
                 return res.sendStatus(HttpStatusCode.OK);
             }
         } catch (error) {
