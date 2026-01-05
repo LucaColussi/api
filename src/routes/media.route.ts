@@ -95,7 +95,7 @@ export default class MediaRoute extends BaseRoute {
             console.log('insertMedia');
             const result: Media = await this.controller.insert({
                 type: uploadedFile.mimetype,
-                content: {id: data.content.id}
+                content: data.content.id
             });
             if (!result) return res.sendStatus(HttpStatusCode.InternalServerError);
 
