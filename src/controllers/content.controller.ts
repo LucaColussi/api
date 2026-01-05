@@ -4,6 +4,8 @@ import BaseController from "./base";
 import Content from "../entities/content.entity";
 
 export default class ContentController extends BaseController {
+    static entity: any = Content;
+
     static override async remove(args: FindOneOptions) {
         return super.softRemove(args);
     }
