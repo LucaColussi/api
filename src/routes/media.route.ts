@@ -15,18 +15,12 @@ export default class MediaRoute extends BaseRoute {
     static route = '/media';
 
     static override async insertGuard(req: Request) {
-        console.log('req.files');
         if (!req.files || (!req.files.file && !req.files.image && !req.files.video)) return null;
         const data = Object.assign(new Media(), req.body);
-        console.log('data.content');
         if (!data.content) return null;
         const content = await ContentController.getOne({where: {id: data.content}, loadRelationIds: true});
-        console.log('content');
         if (!content) return null;
-        console.log('content.author');
-        console.log(content.author);
         if (content.author !== req.user!.id) return null;
-        console.log('success');
         return data;
     }
 
@@ -87,21 +81,17 @@ export default class MediaRoute extends BaseRoute {
             if (!data) return res.status(HttpStatusCode.BadRequest).json({error: 'bad values'});
 
             const uploadedFile = (req.files?.file || req.files?.image || req.files?.video) as fileUpload.UploadedFile;
-            console.log('isImage or isVideo');
             if (!MediaController.isImage(uploadedFile) && !MediaController.isVideo(uploadedFile)) {
                 return res.status(HttpStatusCode.BadRequest).json({error: 'Unsupported file type'});
             }
 
-            console.log('insertMedia');
             const result: Media = await this.controller.insert({
                 type: uploadedFile.mimetype,
                 content: data.content.id
             });
             if (!result) return res.sendStatus(HttpStatusCode.InternalServerError);
 
-            console.log('saveMedia');
             await MediaController.saveMedia(uploadedFile, result.id);
-            console.log('done');
             return res.status(HttpStatusCode.Created).json(result);
         } catch (err) {
             return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});
