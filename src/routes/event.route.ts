@@ -123,7 +123,34 @@ export default class EventRoute extends LocalizedContentRoute {
          *       content:
          *         application/json:
          *           schema:
-         *             $ref: '#/components/schemas/Event'
+         *             type: object
+         *             required:
+         *               - description
+         *               - latitude
+         *               - longitude
+         *               - max_partecipants
+         *               - event_type
+         *               - start_date
+         *               - end_date
+         *             properties:
+         *               description:
+         *                 type: string
+         *               latitude:
+         *                 type: number
+         *                 format: float
+         *               longitude:
+         *                 type: number
+         *                 format: float
+         *               max_partecipants:
+         *                 type: integer
+         *               event_type:
+         *                 $ref: '#/components/schemas/EventCategoryType'
+         *               start_date:
+         *                 type: string
+         *                 format: date
+         *               end_date:
+         *                 type: string
+         *                 format: date
          *     responses:
          *       201:
          *         description: Event created successfully

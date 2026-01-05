@@ -19,6 +19,8 @@ export enum EventCategoryType {
  *       enum:
  *         - learning
  *         - cleaning
+ *         - planting
+ *         - emergency
  *         - other
  *       description: Category type for events
  *     Event:

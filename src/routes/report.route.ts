@@ -119,7 +119,17 @@ export default class ReportRoute extends BaseRoute {
          *       content:
          *         application/json:
          *           schema:
-         *             $ref: '#/components/schemas/Report'
+         *             type: object
+         *             required:
+         *               - reason
+         *               - content
+         *             properties:
+         *               reason:
+         *                 type: string
+         *                 description: The reason for the report
+         *               content:
+         *                 type: integer
+         *                 description: The ID of the content (post, event, or comment) being reported
          *     responses:
          *       201:
          *         description: Report created successfully

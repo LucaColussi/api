@@ -23,6 +23,8 @@ export enum PostCategoryType {
  *         - flood
  *         - fire
  *         - earthquake
+ *         - pollution
+ *         - storm
  *         - emergency
  *         - other
  *       description: Category type for posts

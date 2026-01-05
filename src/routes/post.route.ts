@@ -108,7 +108,23 @@ export default class PostRoute extends LocalizedContentRoute {
          *       content:
          *         application/json:
          *           schema:
-         *             $ref: '#/components/schemas/Post'
+         *             type: object
+         *             required:
+         *               - description
+         *               - latitude
+         *               - longitude
+         *               - category
+         *             properties:
+         *               description:
+         *                 type: string
+         *               latitude:
+         *                 type: number
+         *                 format: float
+         *               longitude:
+         *                 type: number
+         *                 format: float
+         *               category:
+         *                 $ref: '#/components/schemas/PostCategoryType'
          *     responses:
          *       201:
          *         description: Post created successfully

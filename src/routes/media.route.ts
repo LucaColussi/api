@@ -142,7 +142,6 @@ export default class MediaRoute extends BaseRoute {
          *             description: Total number of media
          */
         router.route(`${this.route}s/:content`).get(auth(UserAll), this.getAll.bind(this));
-        router.route(`${this.route}s/:content`).get(auth(UserAll), this.getAll.bind(this));
         /**
          * @openapi
          * /media/{id}:

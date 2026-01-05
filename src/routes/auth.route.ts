@@ -128,7 +128,20 @@ export default class AuthRoute {
          *       content:
          *         application/json:
          *           schema:
-         *             $ref: '#/components/schemas/User'
+         *             type: object
+         *             required:
+         *               - username
+         *               - email
+         *               - password
+         *             properties:
+         *               username:
+         *                 type: string
+         *               email:
+         *                 type: string
+         *                 format: email
+         *               password:
+         *                 type: string
+         *                 format: password
          *     responses:
          *       200:
          *         description: Registration successful, returns JWT token

@@ -109,7 +109,16 @@ export default class CommentRoute extends ContentRoute {
          *       content:
          *         application/json:
          *           schema:
-         *             $ref: '#/components/schemas/Comment'
+         *             type: object
+         *             required:
+         *               - description
+         *               - content
+         *             properties:
+         *               description:
+         *                 type: string
+         *               content:
+         *                 type: integer
+         *                 description: The ID of the content being commented on
          *     responses:
          *       201:
          *         description: Comment created successfully
