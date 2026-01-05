@@ -72,7 +72,7 @@ export enum EventCategoryType {
  *           type: integer
  *           example: 10
  *           description: Current number of participants
- *         is_participate:
+ *         is_participating:
  *           type: boolean
  *           example: false
  *           description: Whether the current user is participating
@@ -119,7 +119,7 @@ export default class Event extends LocalizedContent {
 
     participants_count: number;
 
-    is_participate: boolean;
+    is_participating: boolean;
 
     @Column({type: 'int'})
     max_participants: number;

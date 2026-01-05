@@ -10,7 +10,7 @@ export default class EventController extends LocalizedContentController {
             .loadRelationCountAndMap(`${alias}.participants_count`, `${alias}.participants`);
         if (userID) {
             qb = qb.loadRelationCountAndMap(
-                `${alias}.is_participate`,
+                `${alias}.is_participating`,
                 `${alias}.participants`,
                 'participants',
                 (subQb) => subQb.where({id: userID})
@@ -22,7 +22,7 @@ export default class EventController extends LocalizedContentController {
     static async insertParticipation(contentID: number, userID: number) {
         const event: Event = <Event> await this.getOneContent({where: {id: contentID}}, userID);
         if (!event) return false;
-        if (event.is_participate) return true;
+        if (event.is_participating) return true;
         const now = new Date();
         if (now >= event.start_date) return false;
         if (event.participants_count >= event.max_participants) return false;
@@ -35,7 +35,7 @@ export default class EventController extends LocalizedContentController {
     static async removeParticipation(contentID: number, userID: number) {
         const event: Event = <Event> await this.getOneContent({where: {id: contentID}}, userID);
         if (!event) return false;
-        if (!event.is_participate) return true;
+        if (!event.is_participating) return true;
         const now = new Date();
         if (now >= event.start_date) return false;
         return this.qb('event')
