@@ -87,19 +87,21 @@ export default class MediaRoute extends BaseRoute {
             if (!data) return res.status(HttpStatusCode.BadRequest).json({error: 'bad values'});
 
             const uploadedFile = (req.files?.file || req.files?.image || req.files?.video) as fileUpload.UploadedFile;
-
+            console.log('isImage or isVideo');
             if (!MediaController.isImage(uploadedFile) && !MediaController.isVideo(uploadedFile)) {
                 return res.status(HttpStatusCode.BadRequest).json({error: 'Unsupported file type'});
             }
 
+            console.log('insertMedia');
             const result: Media = await this.controller.insert({
                 type: uploadedFile.mimetype,
                 content: {id: data.content.id}
             });
             if (!result) return res.sendStatus(HttpStatusCode.InternalServerError);
 
+            console.log('saveMedia');
             await MediaController.saveMedia(uploadedFile, result.id);
-
+            console.log('done');
             return res.status(HttpStatusCode.Created).json(result);
         } catch (err) {
             return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});
