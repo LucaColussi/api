@@ -24,7 +24,9 @@ export default class MediaRoute extends BaseRoute {
         console.log('content');
         if (!content) return null;
         console.log('content.author');
+        console.log(content.author);
         if (content.author !== req.user!.id) return null;
+        console.log('success');
         return data;
     }
 
