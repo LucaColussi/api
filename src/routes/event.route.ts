@@ -5,6 +5,8 @@ import {UserRole, UserSpecial, UserUsers} from "../dtos/user.dto";
 import Event from "../entities/event.entity";
 import { HttpStatusCode } from '../utils/httpStatusCode';
 import LocalizedContentRoute from "./localizedContent.route";
+import {merge} from "../utils/objectMerge.util";
+import {IsNull} from 'typeorm';
 
 export default class EventRoute extends LocalizedContentRoute {
     static controller = EventController;
@@ -13,6 +15,7 @@ export default class EventRoute extends LocalizedContentRoute {
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
         if (req.query.partner) args.where = {author: {id: parseInt(req.query.partner as string)}};
+        merge(args.where, {author: {deleted_at: IsNull()}});
         return args;
     }
 
@@ -64,6 +67,19 @@ export default class EventRoute extends LocalizedContentRoute {
          *         schema:
          *           type: integer
          *         description: Select only post of the specified partner
+         *       - name: latitude
+         *         in: query
+         *         schema:
+         *           type: number
+         *           format: float
+         *           description: Latitude for distance-based sorting
+         *       - name: longitude
+         *         in: query
+         *         schema:
+         *           type: number
+         *           format: float
+         *           description: Longitude for distance-based sorting
+
          *     responses:
          *       200:
          *         description: List of events

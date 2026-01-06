@@ -47,6 +47,18 @@ export default class PostRoute extends LocalizedContentRoute {
          *         schema:
          *           type: integer
          *         description: Select only post of the specified user
+         *       - name: latitude
+         *         in: query
+         *         schema:
+         *           type: number
+         *           format: float
+         *           description: Latitude for distance-based sorting
+         *       - name: longitude
+         *         in: query
+         *         schema:
+         *           type: number
+         *           format: float
+         *           description: Longitude for distance-based sorting
          *     responses:
          *       200:
          *         description: List of posts
