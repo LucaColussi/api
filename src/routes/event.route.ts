@@ -14,6 +14,7 @@ export default class EventRoute extends LocalizedContentRoute {
 
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
+        args.where = {};
         if (req.query.partner) args.where = {author: {id: parseInt(req.query.partner as string)}};
         merge(args.where, {author: {deleted_at: IsNull()}});
         return args;

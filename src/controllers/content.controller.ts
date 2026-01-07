@@ -14,8 +14,6 @@ export default class ContentController extends BaseController {
         let qb = this.qb(alias)
             .loadRelationCountAndMap(`${alias}.votes_count`, `${alias}.votes`);
 
-        if (args.where) qb = qb.where(args.where);
-        
         if (userID) {
             qb = qb.loadRelationCountAndMap(
                 `${alias}.has_voted`,
@@ -38,6 +36,8 @@ export default class ContentController extends BaseController {
                 });
             }
         }
+        if (args.where) qb = qb.where(args.where);
+        
         return qb;
     }
 

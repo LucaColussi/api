@@ -46,7 +46,10 @@ export default class LocalizedContentRoute extends ContentRoute {
             if (!data) return res.sendStatus(HttpStatusCode.BadRequest);
             const result = await this.controller.insert(data);
             if (!result) return res.sendStatus(HttpStatusCode.Conflict);
-            notifyNearbyClients(result.id, result.type, result.latitude, result.longitude);
+            const args = this.getOneCondition(req);
+            args.where = { id: result.id };
+            const content: any = await this.controller.getOneContent(args);
+            notifyNearbyClients(content);
             return res.status(HttpStatusCode.Created).json(result);
         } catch (err) {
             return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});

@@ -1,18 +1,18 @@
 import {Server, Socket} from "socket.io";
+import LocalizedContent from "../entities/localizedContent.entity";
 
 export interface ServerToClientEvents {
-    content: (id: number, type: string) => void;
+    content: (content: LocalizedContent) => void;
 }
 
 export interface ClientToServerEvents {
-    listen: (latitude: number, longitude: number) => void;
+    listen: (obj: {latitude: number, longitude: number}) => void;
 }
 
 export interface InterServerEvents {}
 
 export interface SocketData {
-    latitude?: number;
-    longitude?: number;
+    object?: any;
 }
 
 type AppSocket = Socket<ClientToServerEvents, ServerToClientEvents, InterServerEvents, SocketData>;
@@ -36,17 +36,27 @@ function getDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): 
     return R * c;
 }
 
-export function notifyNearbyClients(contentId: number, type: 'post' | 'event', latitude: number, longitude: number, radiusKm: number = 50) {
+const LISTENING_ROOM = 'room';
+
+export function notifyNearbyClients(content: LocalizedContent, radiusKm: number = 50) {
+    // TODO: remove logs
+    console.log(`Socket Notify: within ${radiusKm}km of (${content.latitude}, ${content.longitude}) about ${content.type} ID ${content.id}`);
     if (!io) return;
 
-    io.sockets.sockets.forEach((socket: AppSocket) => {
-        const lat = socket.data.latitude;
-        const lon = socket.data.longitude;
+    const room = io.sockets.adapter.rooms.get(LISTENING_ROOM);
+    if (!room) return;
 
-        if (lat !== undefined && lon !== undefined) {
-            const distance = getDistanceKm(lat, lon, latitude, longitude);
+    room.forEach((socketId) => {
+        const socket = io!.sockets.sockets.get(socketId) as AppSocket | undefined;
+        if (!socket || !socket.data.object) return;
+        const {latitude, longitude} = socket.data.object;
+
+        if (latitude !== undefined && longitude !== undefined) {
+            const distance = getDistanceKm(latitude, longitude, content.latitude, content.longitude);
             if (distance <= radiusKm) {
-                socket.emit('content', contentId, type);
+                // TODO: remove logs
+                console.log(`Notified socket at (${latitude}, ${longitude}), distance: ${distance.toFixed(2)}km`);
+                socket.emit('content', content);
             }
         }
     });
@@ -68,9 +78,13 @@ export function setSocket(httpServer: any) {
     });
 
     io.on('connection', (socket: AppSocket) => {
-        socket.on('listen', async (latitude: number, longitude: number) => {
-            socket.data.latitude = latitude;
-            socket.data.longitude = longitude;
+        socket.on('listen', async (obj: {latitude: number, longitude: number}) => {
+            if (obj.latitude !== undefined && obj.longitude !== undefined) {
+                socket.data.object = obj;
+                socket.join(LISTENING_ROOM);
+                // TODO: remove logs
+                console.log(`Socket connected: listening at (${obj.latitude}, ${obj.longitude})`);
+            }
         });
     });
 
