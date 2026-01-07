@@ -6,7 +6,7 @@ export interface ServerToClientEvents {
 }
 
 export interface ClientToServerEvents {
-    listen: (obj: {latitude: number, longitude: number}) => void;
+    listen: (obj: {latitude: number, longitude: number, radius?: number}) => void;
 }
 
 export interface InterServerEvents {}
@@ -49,11 +49,11 @@ export function notifyNearbyClients(content: LocalizedContent, radiusKm: number 
     room.forEach((socketId) => {
         const socket = io!.sockets.sockets.get(socketId) as AppSocket | undefined;
         if (!socket || !socket.data.object) return;
-        const {latitude, longitude} = socket.data.object;
+        const {latitude, longitude, radius} = socket.data.object;
 
         if (latitude !== undefined && longitude !== undefined) {
             const distance = getDistanceKm(latitude, longitude, content.latitude, content.longitude);
-            if (distance <= radiusKm) {
+            if (distance <= (radius ?? radiusKm)) {
                 // TODO: remove logs
                 console.log(`Notified socket at (${latitude}, ${longitude}), distance: ${distance.toFixed(2)}km`);
                 socket.emit('content', content);
@@ -78,12 +78,12 @@ export function setSocket(httpServer: any) {
     });
 
     io.on('connection', (socket: AppSocket) => {
-        socket.on('listen', async (obj: {latitude: number, longitude: number}) => {
+        socket.on('listen', async (obj: {latitude: number, longitude: number, radius?: number}) => {
             if (obj.latitude !== undefined && obj.longitude !== undefined) {
                 socket.data.object = obj;
                 socket.join(LISTENING_ROOM);
                 // TODO: remove logs
-                console.log(`Socket connected: listening at (${obj.latitude}, ${obj.longitude})`);
+                console.log(`Socket connected: listening at (${obj.latitude}, ${obj.longitude}, radius: ${obj.radius}km)`);
             }
         });
     });
