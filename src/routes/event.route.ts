@@ -39,6 +39,7 @@ export default class EventRoute extends LocalizedContentRoute {
         try {
             if (req.method === 'POST') {
                 const result = await this.controller.insertParticipation(parseInt(req.params.id), req.user!.id);
+                console.log('participation result:', result);
                 if (result === false) return res.status(HttpStatusCode.BadRequest).json({error: 'cannot participate to this event'});
                 return res.send(HttpStatusCode.OK).json({ticket: generateTicket({user: req.user!.id, event: parseInt(req.params.id)})});
             } else if (req.method === 'DELETE') {

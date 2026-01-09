@@ -1,5 +1,4 @@
 import Event from '../entities/event.entity'
-import {FindOneOptions} from "typeorm/find-options/FindOneOptions";
 import LocalizedContentController from "./localizedContent.controller";
 
 export default class EventController extends LocalizedContentController {
@@ -26,10 +25,14 @@ export default class EventController extends LocalizedContentController {
         const event: Event = <Event> await this.getOneContent({where: {id: contentID}}, userID);
         console.log('event:', JSON.stringify(event));
         if (!event) return false;
+        console.log('is_participating:', event.is_participating);
         if (event.is_participating) return true;
         const now = new Date();
-        if (now >= event.start_date) return false;
+        console.log('now:', now, 'start_date:', new Date(event.start_date));
+        if (now >= new Date(event.start_date)) return false;
+        console.log('participants_count:', event.participants_count, 'max_participants:', event.max_participants);
         if (event.participants_count >= event.max_participants) return false;
+        console.log('adding participation');
         return this.qb()
             .relation('participants')
             .of(contentID)
@@ -41,7 +44,7 @@ export default class EventController extends LocalizedContentController {
         if (!event) return false;
         if (!event.is_participating) return true;
         const now = new Date();
-        if (now >= event.start_date) return false;
+        if (now >= new Date(event.start_date)) return false;
         return this.qb('event')
             .relation('participants')
             .of(contentID)
