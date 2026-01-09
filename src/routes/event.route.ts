@@ -31,6 +31,8 @@ export default class EventRoute extends LocalizedContentRoute {
 
     static override insertGuard(req: Request) {
         const data = Object.assign(new Event(), req.body);
+        if (!data.max_participants || !data.title || !data.start_date || !data.end_date
+            || !data.event_type || !data.latitude || !data.longitude || !data.description) return null;
         data.author = req.user!.id;
         return data;
     }
@@ -39,9 +41,8 @@ export default class EventRoute extends LocalizedContentRoute {
         try {
             if (req.method === 'POST') {
                 const result = await this.controller.insertParticipation(parseInt(req.params.id), req.user!.id);
-                console.log('participation result:', result);
                 if (result === false) return res.status(HttpStatusCode.BadRequest).json({error: 'cannot participate to this event'});
-                return res.send(HttpStatusCode.OK).json({ticket: generateTicket({user: req.user!.id, event: parseInt(req.params.id)})});
+                return res.status(HttpStatusCode.OK).json({ticket: generateTicket({user: req.user!.id, event: parseInt(req.params.id)})});
             } else if (req.method === 'DELETE') {
                 const result = await this.controller.removeParticipation(parseInt(req.params.id), req.user!.id);
                 if (result === false) return res.status(HttpStatusCode.BadRequest).json({error: 'cannot remove participation to this event'});
@@ -165,14 +166,17 @@ export default class EventRoute extends LocalizedContentRoute {
          *           schema:
          *             type: object
          *             required:
+         *               - title
          *               - description
          *               - latitude
          *               - longitude
-         *               - max_partecipants
+         *               - max_participants
          *               - event_type
          *               - start_date
          *               - end_date
          *             properties:
+         *               title:
+         *                 type: string
          *               description:
          *                 type: string
          *               latitude:
@@ -181,7 +185,7 @@ export default class EventRoute extends LocalizedContentRoute {
          *               longitude:
          *                 type: number
          *                 format: float
-         *               max_partecipants:
+         *               max_participants:
          *                 type: integer
          *               event_type:
          *                 $ref: '#/components/schemas/EventCategoryType'

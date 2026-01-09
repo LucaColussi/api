@@ -25,6 +25,7 @@ export default class CommentRoute extends ContentRoute {
 
     static override insertGuard(req: Request) {
         const data = Object.assign(new Comment(), req.body);
+        if (!data.description || !data.content) return null;
         data.author = req.user!.id;
         return data;
     }

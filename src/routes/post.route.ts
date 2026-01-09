@@ -24,6 +24,7 @@ export default class PostRoute extends LocalizedContentRoute {
 
     static override insertGuard(req: Request) {
         const data = Object.assign(new Post(), req.body);
+        if (!data.description || !data.latitude || !data.longitude || !data.category) return null;
         data.author = req.user!.id;
         return data;
     }
