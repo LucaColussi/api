@@ -11,7 +11,8 @@ export default class CommentRoute extends ContentRoute {
 
     static override parseGetAll(req: Request) {
         const args = super.parseGetAll(req);
-        args.where = {content: {id: parseInt(req.params.id)}};
+        if (req.params.id) args.where = {content: {id: parseInt(req.params.id)}};
+        else if (req.query.user) args.where = {author: {id: parseInt(req.query.user as string)}};
         return args;
     }
 
@@ -70,6 +71,47 @@ export default class CommentRoute extends ContentRoute {
          *             description: Total number of comments
          */
         router.route(`${this.route}s/:id`).get(this.getAll.bind(this));
+        /**
+         * @openapi
+         * /comments:
+         *   get:
+         *     summary: Get all comments
+         *     tags: [Comment]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - $ref: '#/components/parameters/skip'
+         *       - $ref: '#/components/parameters/limit'
+         *       - $ref: '#/components/parameters/sort'
+         *       - $ref: '#/components/parameters/order'
+         *       - in: query
+         *         name: user
+         *         schema:
+         *           type: integer
+         *         description: id of the user
+         *         required: true
+         *     responses:
+         *       200:
+         *         description: List of comments
+         *         content:
+         *           application/json:
+         *             schema:
+         *               type: array
+         *               items:
+         *                 $ref: '#/components/schemas/Comment'
+         *   head:
+         *     summary: Get comment count
+         *     tags: [Comment]
+         *     responses:
+         *       200:
+         *         description: Returns count in Total-Items header
+         *         headers:
+         *           Total-Items:
+         *             schema:
+         *               type: integer
+         *             description: Total number of comments
+         */
+        router.route(`${this.route}s`).get(this.getAll.bind(this));
         /**
          * @openapi
          * /comment/{id}:

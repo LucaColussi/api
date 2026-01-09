@@ -5,7 +5,7 @@ import LocalizedContentController from "./localizedContent.controller";
 export default class EventController extends LocalizedContentController {
     static entity: any = Event;
 
-    static override getQuery(alias: string, args: FindOneOptions, userID?: number) {
+    static override getQuery(alias: string, args: any, userID?: number) {
         let qb = super.getQuery(alias, args, userID)
             .loadRelationCountAndMap(`${alias}.participants_count`, `${alias}.participants`);
         if (userID) {
@@ -15,6 +15,9 @@ export default class EventController extends LocalizedContentController {
                 'participants',
                 (subQb) => subQb.where({id: userID})
             );
+        }
+        if (args.participantId) {
+            qb = qb.innerJoin(`${alias}.participants`, 'participant', 'participant.id = :participantId', { participantId: args.participantId });
         }
         return qb;
     }
