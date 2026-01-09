@@ -24,6 +24,7 @@ export default class EventController extends LocalizedContentController {
 
     static async insertParticipation(contentID: number, userID: number) {
         const event: Event = <Event> await this.getOneContent({where: {id: contentID}}, userID);
+        console.log('event:', JSON.stringify(event));
         if (!event) return false;
         if (event.is_participating) return true;
         const now = new Date();
