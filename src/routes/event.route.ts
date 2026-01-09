@@ -318,6 +318,14 @@ export default class EventRoute extends LocalizedContentRoute {
          *     responses:
          *       200:
          *         description: Vote removed successfully
+         *         content:
+         *           application/json:
+         *             schema:
+         *               type: object
+         *               properties:
+         *                 ticket:
+         *                   type: string
+         *                   description: JWT ticket string
          *       401:
          *         description: Unauthorized
          *       403:
@@ -412,6 +420,6 @@ export default class EventRoute extends LocalizedContentRoute {
          *       400:
          *         description: Invalid ticket
          */
-        router.route(`${this.route}/:id/check`).get(this.checkTicket.bind(this));
+        router.route(`${this.route}/:id/check`).post(this.checkTicket.bind(this));
     }
 }
