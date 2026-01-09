@@ -7,6 +7,7 @@ import { HttpStatusCode } from '../utils/httpStatusCode';
 import LocalizedContentRoute from "./localizedContent.route";
 import {merge} from "../utils/objectMerge.util";
 import {IsNull} from 'typeorm';
+import { generateTicket, validateTicket } from "../utils/jwt.util";
 
 export default class EventRoute extends LocalizedContentRoute {
     static controller = EventController;
@@ -39,7 +40,7 @@ export default class EventRoute extends LocalizedContentRoute {
             if (req.method === 'POST') {
                 const result = await this.controller.insertParticipation(parseInt(req.params.id), req.user!.id);
                 if (result === false) return res.status(HttpStatusCode.BadRequest).json({error: 'cannot participate to this event'});
-                return res.sendStatus(HttpStatusCode.OK);
+                return res.send(HttpStatusCode.OK).json({ticket: generateTicket({user: req.user!.id, event: parseInt(req.params.id)})});
             } else if (req.method === 'DELETE') {
                 const result = await this.controller.removeParticipation(parseInt(req.params.id), req.user!.id);
                 if (result === false) return res.status(HttpStatusCode.BadRequest).json({error: 'cannot remove participation to this event'});
@@ -47,6 +48,19 @@ export default class EventRoute extends LocalizedContentRoute {
             }
         } catch (error) {
             return res.sendStatus(HttpStatusCode.NotFound);
+        }
+    }
+
+    static async checkTicket(req: Request, res: Response) {
+        try {
+            const event = parseInt(req.params.id);
+            const payload = validateTicket(req.body.ticket);
+            if (payload.event !== event) return res.status(HttpStatusCode.BadRequest).json({error: 'invalid ticket for this event'});
+            const eventData = await this.controller.getOneContent({where: {id: event}}, payload.user) as Event;
+            if (!eventData.is_participating) return res.status(HttpStatusCode.BadRequest).json({error: 'user is not participating to this event'});
+            return res.sendStatus(HttpStatusCode.OK);
+        } catch (error) {
+            return res.sendStatus(HttpStatusCode.InternalServerError);
         }
     }
 
@@ -358,6 +372,41 @@ export default class EventRoute extends LocalizedContentRoute {
          *       404:
          *         description: Not found
          */
-        router.route(`${this.route}/:id/participation`).delete(auth(UserUsers), this.setParticipation.bind(this)); 
+        router.route(`${this.route}/:id/participation`).delete(auth(UserUsers), this.setParticipation.bind(this));
+        /**
+         * @openapi
+         * /event/{id}/check:
+         *   post:
+         *     summary: check the ticket for the event
+         *     tags: [Event]
+         *     security:
+         *       - bearerAuth: []
+         *     parameters:
+         *       - in: path
+         *         name: id
+         *         schema:
+         *           type: integer
+         *         required: true
+         *         description: Event ID
+         *     requestBody:
+         *       required: true
+         *       content:
+         *         application/json:
+         *           schema:
+         *             type: object
+         *             required:
+         *              - ticket
+         *             properties:
+         *               ticket:
+         *                 type: string
+         *                 description: JWT ticket string
+         *       description: Check the ticket for the event
+         *     responses:
+         *       200:
+         *         description: Valid ticket
+         *       400:
+         *         description: Invalid ticket
+         */
+        router.route(`${this.route}/:id/check`).get(this.checkTicket.bind(this));
     }
 }
