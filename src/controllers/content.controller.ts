@@ -28,11 +28,8 @@ export default class ContentController extends BaseController {
             } else {
                 Object.entries(args.relations).forEach(([rel, fields]) => {
                     qb = qb.leftJoin(`${alias}.${rel}`, rel);
-                    if (Array.isArray(fields)) {
-                        qb = qb.addSelect(fields.map(f => `${rel}.${f}`));
-                    } else {
-                        qb = qb.addSelect(rel);
-                    }
+                    if (Array.isArray(fields)) qb = qb.addSelect(fields.map(f => `${rel}.${f}`));
+                    else qb = qb.addSelect(rel);
                 });
             }
         }
