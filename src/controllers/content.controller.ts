@@ -42,7 +42,7 @@ export default class ContentController extends BaseController {
     }
 
     static async getAllContent(args: FindManyOptions, userID?: number): Promise<[Content[], number]> {
-        const alias = 'content';
+        const alias = 'c';
         let qb = this.getQuery(alias, args, userID);
 
         if (args.order) {
@@ -60,7 +60,7 @@ export default class ContentController extends BaseController {
     }
 
     static async getOneContent(args: FindOneOptions, userID?: number): Promise<Content> {
-        let qb = this.getQuery('content', args, userID).where(args.where!);
+        let qb = this.getQuery('c', args, userID).where(args.where!);
         const result = await qb.getOne();
         if (result) result.has_voted = Boolean(result.has_voted);
         return result;

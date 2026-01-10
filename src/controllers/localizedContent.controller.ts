@@ -13,7 +13,7 @@ export default class LocalizedContentController extends ContentController {
     }
 
     static override async getAllContent(args: any, userID?: number): Promise<[LocalizedContent[], number]> {
-        const alias = 'localized_content';
+        const alias = 'lc';
         let qb = this.getQuery(alias, args, userID);
 
         const sortByDistance = args.order && 'distance' in args.order;
