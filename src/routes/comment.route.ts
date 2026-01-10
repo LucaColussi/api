@@ -13,7 +13,7 @@ export default class CommentRoute extends ContentRoute {
         const args = super.parseGetAll(req);
         if (req.params.id) args.where = {content: {id: parseInt(req.params.id)}};
         else {
-            (args.relations as any)['content'] = 'id';
+            (args.relations as any)['content'] = ['id'];
             if (req.query.user) args.where = {author: {id: parseInt(req.query.user as string)}};
         }
         return args;
@@ -23,7 +23,7 @@ export default class CommentRoute extends ContentRoute {
         const args = super.getOneCondition(req);
         if (req.user?.role === UserRole.admin) return args;
         if (req.method !== 'GET') args.where.author = {id: req.user!.id};
-        else (args.relations as any)['content'] = 'id';
+        else (args.relations as any)['content'] = ['id'];
         return args;
     }
 
