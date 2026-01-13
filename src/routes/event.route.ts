@@ -26,6 +26,7 @@ export default class EventRoute extends LocalizedContentRoute {
         const args = super.getOneCondition(req);
         if (req.user?.role === UserRole.admin) return args;
         if (req.method !== 'GET') args.where.author = {id: req.user!.id};
+        else args.relations.participants = ['id', 'role', 'username'];
         return args;
     }
 
