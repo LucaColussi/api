@@ -6,6 +6,6 @@ export default class PartnerController extends BaseController {
     static entity: any = Partner;
 
     static override async remove(args: FindOneOptions) {
-        return super.softRemove(args);
+        return this.softRemove(args);
     }
 }

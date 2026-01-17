@@ -79,6 +79,7 @@ export function setSocket(httpServer: any) {
 
     io.on('connection', (socket: AppSocket) => {
         socket.on('listen', async (obj: {latitude: number, longitude: number, radius?: number}) => {
+            console.log('object received:', obj);
             if (obj.latitude !== undefined && obj.longitude !== undefined) {
                 socket.data.object = obj;
                 socket.join(LISTENING_ROOM);

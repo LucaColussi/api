@@ -7,7 +7,7 @@ export default class ContentController extends BaseController {
     static entity: any = Content;
 
     static override async remove(args: FindOneOptions) {
-        return super.softRemove(args);
+        return this.softRemove(args);
     }
 
     static getQuery(alias: string, args: FindOneOptions, userID?: number) {

@@ -17,7 +17,7 @@ export default class PartnerRoute extends BaseRoute {
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
         if (req.user?.role === UserRole.admin) args.withDeleted = true;
-        if (req.method !== 'GET') args.where[this.controller.pk] = req.user!.id;
+        else if (req.method !== 'GET') args.where[this.controller.pk] = req.user!.id;
         return args;
     }
 

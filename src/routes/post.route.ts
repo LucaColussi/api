@@ -18,7 +18,7 @@ export default class PostRoute extends LocalizedContentRoute {
     static override getOneCondition(req: Request) {
         const args = super.getOneCondition(req);
         if (req.user?.role === UserRole.admin) return args;
-        if (req.method !== 'GET') args.where.author = {id: req.user!.id};
+        else if (req.method !== 'GET') args.where.author = {id: req.user!.id};
         return args;
     }
 

@@ -6,6 +6,6 @@ export default class UserClassController extends BaseController {
     static entity: any = UserClass;
 
     static override async remove(args: FindOneOptions) {
-        return super.softRemove(args);
+        return this.softRemove(args);
     }
 }

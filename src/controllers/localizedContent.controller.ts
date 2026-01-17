@@ -4,7 +4,7 @@ import LocalizedContent from "../entities/localizedContent.entity";
 
 export default class LocalizedContentController extends ContentController {
     static override async remove(args: FindOneOptions) {
-        return super.softRemove(args);
+        return this.softRemove(args);
     }
 
     static override getQuery(alias: string, args: FindOneOptions, userID?: number) {
