@@ -74,7 +74,7 @@ export default class EventRoute extends LocalizedContentRoute {
             if (payload.event !== event) return res.status(HttpStatusCode.BadRequest).json({error: 'invalid ticket for this event'});
             const eventData = await this.controller.getOneContent({where: {id: event}}, payload.user) as Event;
             if (!eventData.is_participating) return res.status(HttpStatusCode.BadRequest).json({error: 'user is not participating to this event'});
-            return res.sendStatus(HttpStatusCode.OK);
+            return res.send(HttpStatusCode.OK).json({id: payload.user});
         } catch (error) {
             return res.sendStatus(HttpStatusCode.InternalServerError);
         }
