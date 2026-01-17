@@ -8,6 +8,7 @@ import LocalizedContentRoute from "./localizedContent.route";
 import {merge} from "../utils/objectMerge.util";
 import {IsNull} from 'typeorm';
 import { generateTicket, validateTicket } from "../utils/jwt.util";
+import MediaController from "../controllers/media.controller";
 
 export default class EventRoute extends LocalizedContentRoute {
     static controller = EventController;
@@ -36,6 +37,18 @@ export default class EventRoute extends LocalizedContentRoute {
             || !data.event_type || !data.latitude || !data.longitude || !data.description) return null;
         data.author = req.user!.id;
         return data;
+    }
+
+    static override async getOne(req: Request, res: Response) {
+        try {
+            const data = await this.controller.getOneContent(this.getOneCondition(req), req.user?.id) as Event;
+            if (!data) return res.sendStatus(HttpStatusCode.NotFound);
+            data.media = await MediaController.getMedia(data.id);
+            if (data.is_participating) Object.assign(data, {ticket: generateTicket({user: req.user!.id, event: parseInt(req.params.id)})});
+            return res.status(HttpStatusCode.OK).json(data);
+        } catch (err) {
+            return res.status(HttpStatusCode.BadRequest).json({error: (err as Error).message});
+        }
     }
 
     static async setParticipation(req: Request, res: Response) {
