@@ -1,73 +1,72 @@
 # Greenlink API
 
-Backend API for the Greenlink app, built with TypeScript, Express.js, and PostgreSQL.
+API backend per l'app Greenlink, costruita con TypeScript, Express.js e PostgreSQL.
 
-## Installation
+## Installazione
 
-### Local Development
-
-1. Clone the repository:
+1. Clonare la repository:
 ```bash
 git clone https://github.com/allerta-meteo/api.git
 cd api
 ```
 
-2. Install dependencies:
-```bash
-npm install
-```
+### Docker Compose (Consigliato)
 
-3. Configure environment variables (see Configuration section)
-
-4. Build the project:
-```bash
-npm run build
-```
-
-5. Start the application:
-```bash
-npm start
-```
-
-### Docker Compose (Recommended)
-
-The easiest way to run the application is using Docker Compose:
-
+2. Il modo più semplice per eseguire l'applicazione è usare Docker Compose:
 ```bash
 docker compose up
 ```
 
-This will:
-- Build the API container
-- Start a PostgreSQL database
-- Expose the API on port 4000
-- Enable hot-reload for development
+Questo:
+- Costruisce il container dell'API
+- Avvia un database PostgreSQL
+- Espone l'API sulla porta 4000
+- Abilita l'hot-reload per lo sviluppo
 
-Access the API at: `http://localhost:4000`
+Accedi all'API su: `http://localhost:4000`
 
-## Configuration
+### Sviluppo Locale
 
-The application uses the following environment variables:
+2. Installa le dipendenze:
+```bash
+npm install
+```
 
-### Database Configuration
+3. Configura le variabili d'ambiente (vedi sezione Configurazione)
 
-- `DB_HOST` - Database host (default: `localhost`)
-- `DB_PORT` - Database port (default: `5432`)
-- `DB_NAME` - Database name (default: `postgres`)
-- `DB_USER` - Database user (default: `postgres`)
-- `DB_PASS` - Database password (default: `postgres`)
+4. Compila il progetto:
+```bash
+npm run build
+```
 
-## API Documentation
+5. Avvia l'applicazione:
+```bash
+npm start
+```
 
-The API includes auto-generated OpenAPI/Swagger documentation. When the application is running, access the documentation at:
+## Configurazione
+
+L'applicazione utilizza le seguenti variabili d'ambiente:
+
+### Configurazione Database
+
+- `DB_HOST` - Host del database (default: `localhost`)
+- `DB_PORT` - Porta del database (default: `5432`)
+- `DB_NAME` - Nome del database (default: `postgres`)
+- `DB_USER` - Utente del database (default: `postgres`)
+- `DB_PASS` - Password del database (default: `postgres`)
+
+## Documentazione API
+
+L'API include documentazione OpenAPI/Swagger generata automaticamente. Quando l'applicazione è in esecuzione, accedi alla documentazione su:
 
 ```
 http://localhost:4000/api-docs
 ```
 
-The OpenAPI specification is defined in `openapi.yaml`.
+La specifica OpenAPI è definita in `openapi.yaml`.
 
-## License
+## Licenza
 
-This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
+Questo progetto è rilasciato sotto la Licenza Pubblica Generale GNU v3.0 - consulta il file [LICENSE](LICENSE) per i dettagli.
 
