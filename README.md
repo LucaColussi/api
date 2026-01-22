@@ -32,7 +32,7 @@ Accedi all'API su: `http://localhost:4000`
 npm install
 ```
 
-3. Configura le variabili d'ambiente (vedi sezione Configurazione)
+3. Configura le variabili d'ambiente (vedi sezione [Configurazione](#configurazione))
 
 4. Compila il progetto:
 ```bash
